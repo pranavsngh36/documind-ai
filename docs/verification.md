@@ -15,11 +15,18 @@ Local execution environment: Linux x86_64, Python 3.12.16, Node 24.24.0, npm 11.
 | API HTTP readiness without dependencies | 503, postgres_vector=false, redis=false |
 | UI HTTP smoke against running API without dependencies | rendered Backend not ready |
 | YAML syntax parsing | passed (Compose/CI) |
-| Docker Compose actual runtime, pgvector SQL and Redis integration | not run — Docker unavailable |
-| GitHub Actions | not yet verified |
+| Docker Compose actual runtime, pgvector SQL and Redis integration | passed on GitHub Actions (see run below); Docker unavailable locally |
+| GitHub Actions | passed: backend, frontend and compose-smoke |
 | RAG accuracy/latency/cost/benchmark | not applicable in Phase 1 |
 
-The coverage result tests the very small health/config scaffold and uses mocked dependency clients; it does not mean real database or Redis integration has been tested or future application code is covered. Test run emitted a Starlette deprecation warning about its httpx TestClient dependency; review at next dependency update. npm emitted an environment proxy-config warning and an ESLint support warning. Neither prevented local build. No license chosen yet; owner can choose one before broader reuse. Public repository creation confirmed separately; no claim of remote CI success.
+The coverage result tests the very small health/config scaffold and uses mocked dependency clients; it does not mean real database or Redis integration has been tested or future application code is covered. Test run emitted a Starlette deprecation warning about its httpx TestClient dependency; review at next dependency update. npm emitted an environment proxy-config warning and an ESLint support warning. Neither prevented local build. No license chosen yet; owner can choose one before broader reuse. Public repository and the exact tested source commit have been verified on GitHub.
 
-## Remaining gate
-On a Docker-enabled machine, run `docker compose config --quiet`, `docker compose up --build --wait`, inspect readiness/healthy containers, confirm UI reports Backend ready, then `docker compose down`. GitHub CI includes equivalent smoke. Record genuine results, then review before Phase 2.
+## Remote verification
+[Phase 1 CI run 50352301123](https://github.com/pranavsngh36/documind-ai/actions/runs/50352301123) completed successfully on source commit cd48225ed9805785343cee1a818be157bfe3036f.
+- Backend: passed in 19 seconds (Python 3.12).
+- Frontend: passed in 46 seconds (Node 22, npm ci, lint, typecheck, production build).
+- Compose smoke: passed in 1 minute 14 seconds (config, build, wait for healthy services, health/readiness and frontend status, teardown).
+- GitHub reported legacy Node 20 runtime warnings for checkout/setup actions, forced to Node 24 by runner. Non-blocking; update actions in a maintenance task.
+- Documentation-only follow-up records these results without changing tested implementation.
+
+The owner review and Phase 2 approval remain pending.

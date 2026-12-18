@@ -18,8 +18,8 @@ Schedule estimates are working-day targets, not guarantees.
 
 - [x] Source scaffolding and design documents
 - [x] CI workflow definition and smoke commands
-- [ ] Compose runtime smoke in Docker-enabled environment
-- [ ] Remote code publication and actual CI run verified
+- [x] Compose runtime smoke in Docker-enabled GitHub Actions environment
+- [x] Remote code publication and actual CI run verified
 - [ ] Owner reviews Phase 1 and approves Phase 2
 
 ## Execution template
