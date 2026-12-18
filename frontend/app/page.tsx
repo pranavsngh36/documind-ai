@@ -1,4 +1,4 @@
-import Documents from "./documents";
+import Workspace from "./workspace";
 
 export const dynamic = "force-dynamic";
 
@@ -9,27 +9,9 @@ async function getReadiness(): Promise<boolean> {
       { cache: "no-store", signal: AbortSignal.timeout(4500) },
     );
     return response.ok && (await response.json()).status === "ready";
-  } catch {
-    return false;
-  }
+  } catch { return false; }
 }
 
 export default async function Home() {
-  const ready = await getReadiness();
-  return (
-    <main>
-      <header><span className="mark">D</span><strong>DocuMind AI</strong><span className="version">v0.3.0</span></header>
-      <section>
-        <p className="eyebrow">DEVELOPMENT WORKSPACE</p>
-        <h1>Document intelligence,<br/>grounded in evidence.</h1>
-        <p className="description">Upload documents and ask questions with verifiable page-level evidence.</p>
-        <div className="status" role="status">
-          <span className={ready ? "dot online" : "dot"} />
-          <div><strong>{ready ? "Backend ready" : "Backend not ready"}</strong><p>{ready ? "PostgreSQL with pgvector and Redis are responding." : "Start the local development stack, then refresh this page."}</p></div>
-        </div>
-        <Documents />
-      </section>
-      <footer>DocuMind AI · Engineering preview</footer>
-    </main>
-  );
+  return <Workspace ready={await getReadiness()} />;
 }

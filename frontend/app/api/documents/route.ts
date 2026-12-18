@@ -5,9 +5,9 @@ function error(status: number, detail: string) {
   return Response.json({ detail }, { status });
 }
 
-async function proxy(init?: RequestInit) {
+async function proxy(init?: RequestInit, query = "") {
   try {
-    const upstream = await fetch(`${base}/api/v1/documents`, {
+    const upstream = await fetch(`${base}/api/v1/documents${query}`, {
       ...init, cache: "no-store", signal: AbortSignal.timeout(15000),
     });
     return new Response(upstream.body, {
@@ -18,8 +18,8 @@ async function proxy(init?: RequestInit) {
   }
 }
 
-export async function GET() {
-  return proxy();
+export async function GET(request: Request) {
+  return proxy(undefined, new URL(request.url).search);
 }
 
 export async function POST(request: Request) {

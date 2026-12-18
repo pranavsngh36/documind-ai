@@ -36,7 +36,15 @@ Schedule estimates are working-day targets, not guarantees.
 - [x] Conservative grounded answer generation, citations, and abstention
 - [x] Question form and clickable extracted-page preview
 - [x] Local and remote end-to-end verification before publication
-- [ ] Owner approves Phase 4
+- [x] Owner approves Phase 4
+
+## Phase 4 gate
+
+- [x] Versioned persistent conversation schema and API
+- [x] Responsive document research workspace and extracted-page viewer
+- [x] Local backend and frontend checks
+- [ ] Remote persistence, browser, and regression tests
+- [ ] Owner approves Phase 5
 
 ## Execution template
 Issue ID / scope / non-goals / acceptance criteria / changes / tests / risks / follow-up.

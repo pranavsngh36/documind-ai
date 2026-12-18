@@ -6,10 +6,14 @@ from app.core.config import Settings
 
 async def upload_guard(request: Request, call_next):
     path = request.url.path.rstrip("/")
-    if request.method == "POST" and path in (
-        "/api/v1/documents",
-        "/api/v1/chat",
-        "/api/v1/retrieval/search",
+    if request.method == "POST" and (
+        path.startswith("/api/v1/conversations")
+        or path
+        in (
+            "/api/v1/documents",
+            "/api/v1/chat",
+            "/api/v1/retrieval/search",
+        )
     ):
         origin = request.headers.get("origin")
         if origin and origin not in (

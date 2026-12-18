@@ -2,7 +2,7 @@
 
 Document intelligence and evidence-backed Q&A with a reproducible retrieval-augmented generation (RAG) evaluation harness.
 
-**v0.3.0 — Phase 3: grounded document Q&A.** Upload PDFs/TXT and ask questions against selected ready documents, with exact page-level citations and abstention. No benchmark quality claims yet.
+**v0.4.0 — Phase 4: document research workspace.** Upload PDFs/TXT, research selected documents, save conversations, and inspect exact page-level citations. No benchmark quality claims yet.
 
 ## Quick start
 
@@ -79,7 +79,7 @@ curl http://localhost:8000/api/v1/documents
 - Default `EMBEDDING_PROVIDER=hash` uses normalized deterministic lexical hash vectors, **not semantic embeddings**. No paid calls. Optional `EMBEDDING_PROVIDER=openai` with your own `OPENAI_API_KEY` enables `text-embedding-3-small`, 1536-dimension, billed calls that send text chunks to OpenAI. It has mocked tests, not live API verification; delete/re-upload documents when changing provider. Never mix embedding models in a retrieval run.
 - Settings are snapshotted per uploaded document; identical content returns the existing record. To reindex with new configuration, delete and upload again.
 
-The application is a loopback-only, single-workspace development release. Authentication/tenant isolation and a production-grade PDF sandbox, quotas and limits are required before exposing it publicly. Upload text is untrusted; never upload confidential material with external embeddings. OCR, tables/figures, semantic chunking, hybrid retrieval, conversation history and evaluation are future work. See [ADR-005](docs/decisions/005-ingestion.md) and [verification](docs/verification.md).
+The application is a loopback-only, single-workspace development release. Authentication/tenant isolation and a production-grade PDF sandbox, quotas and limits are required before exposing it publicly. Upload text is untrusted; never upload confidential material with external embeddings. OCR, tables/figures, semantic chunking, hybrid retrieval and evaluation are future work. See [ADR-005](docs/decisions/005-ingestion.md) and [verification](docs/verification.md).
 
 
 ## Phase 3 grounded Q&A
@@ -100,3 +100,15 @@ curl -X POST http://localhost:8000/api/v1/chat \
 - Verified quote provenance does not prove relevance, completeness, factual truth or semantic accuracy. Weak-evidence cases abstain; provider/network failures are distinguished from absent evidence. The local-only app does not enforce authentication or tenant isolation; do not expose to the internet. See [ADR-006](docs/decisions/006-grounded-rag.md).
 
 For a no-cost example upload a TXT file with “Annual leave allowance is 24 days.” and ask “What is the annual leave allowance?” This is an original synthetic example, not a real policy.
+
+## Phase 4 research workspace
+
+The responsive workspace provides multi-file upload (including drag and drop), status and filename filtering, explicit source selection, saved conversations, and an integrated extracted-page citation viewer. On narrow screens, the Library button reveals document/history controls, and a citation opens the source panel.
+
+- PostgreSQL migration 002 adds conversation summaries, ordered turns, and document-scope references. The first successful question creates a conversation; subsequent questions append a turn, including abstentions. Failed requests do not create a turn. Each question independently searches the selected documents; previous questions are not injected into the model.
+- `GET /api/v1/conversations?limit=50&offset=0` lists recent conversations; `POST /api/v1/conversations` accepts the existing AskRequest and creates a conversation; `GET /api/v1/conversations/{id}` loads all turns; `POST /api/v1/conversations/{id}/turns` appends; `DELETE /api/v1/conversations/{id}` deletes history only.
+- Each conversation supports up to 100 completed Q&A turns with a first-question title, per-turn source scope and full validated answer. Source deletion removes all conversations that used the document (including abstentions) to avoid retaining excerpts or orphan citations. A conversation deletion does not delete source documents. Both operations require confirmation in the UI.
+- The viewer displays extracted text, not the rendered original PDF. It checks exact Unicode offsets before highlighting. Scope and retrieval policies are unchanged from Phase 3.
+- This is not an authenticated multi-user service. History is persisted in the local PostgreSQL volume, not browser storage. Do not expose publicly; Phase 7 addresses authentication and isolation.
+
+See [ADR-007](docs/decisions/007-workspace.md) and [verification](docs/verification.md).
