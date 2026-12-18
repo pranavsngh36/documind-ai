@@ -42,4 +42,10 @@ Unit/API tests and the 100-page fixture, Docker smoke, lease recovery, provenanc
 - Phase 2 owner approval to proceed to Phase 3 remains pending.
 
 ## Phase 3 — grounded Q&A
-Local test suite and Docker end-to-end smoke cover document scope, retrieval, validated citation spans, abstention, provider failures and model-output rejection. OpenAI adapter exercised with mocked transport only. Remote results will be recorded after branch CI.
+Local test suite and Docker end-to-end smoke cover document scope, retrieval, validated citation spans, abstention, provider failures and model-output rejection. OpenAI adapter exercised with mocked transport only. 
+
+- Local: 63 passed, 569/665 application statements covered (85.56%, rounded 86%), Ruff lint/format and frontend lint/typecheck/production build passed.
+- [Phase 3 CI run 50356703604](https://github.com/pranavsngh36/documind-ai/actions/runs/50356703604) passed on 5ca45b88505b034b12c9a93c9cc3a0dc68ca5504: backend 22s, frontend 46s, Compose smoke 2m4s.
+- Remote real pgvector integration passed selected-document vector search, exact page-2 citation, cross-document evidence, no-evidence abstention, invalid scope, 100-page synthetic PDF retrieval from exact physical page 73, incompatible model/unready document rejection, and corrupted source-span rejection. Phase 2 ingestion regression passed.
+- Only the no-cost lexical/extractive mode was run end to end; OpenAI embedding and structured excerpt selection adapters are mocked, no paid requests. Citation provenance does not establish semantic accuracy or complete answers. No retrieval benchmark claimed.
+- Node 20 Actions-runtime deprecation and Starlette TestClient warnings remain non-blocking. Owner approval to proceed to Phase 4 remains pending.

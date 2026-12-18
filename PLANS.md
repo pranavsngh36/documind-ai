@@ -35,7 +35,7 @@ Schedule estimates are working-day targets, not guarantees.
 - [x] Scoped exact pgvector retrieval with model consistency and page-span verification
 - [x] Conservative grounded answer generation, citations, and abstention
 - [x] Question form and clickable extracted-page preview
-- [ ] Local and remote end-to-end verification before publication
+- [x] Local and remote end-to-end verification before publication
 - [ ] Owner approves Phase 4
 
 ## Execution template
