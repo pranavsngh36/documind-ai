@@ -68,7 +68,15 @@ Schedule estimates are working-day targets, not guarantees.
 - [x] Rate and resource limits, redacted request telemetry
 - [x] Local final backend/frontend checks
 - [x] Remote adversarial integration, browser, benchmark and regression CI
-- [ ] Owner approves Phase 8
+- [x] Owner approves Phase 8
+
+## Phase 8 gate
+
+- [x] Owner approves public read-only showcase and zero paid spend
+- [x] Reproducible static benchmark replay, version bump, deployment runbook and portfolio case study
+- [ ] Local verification
+- [ ] Remote CI incl. full static demo browser checks
+- [ ] Publish verified main, verify live Pages showcase and tag v1.0.0 release
 
 ## Execution template
 Issue ID / scope / non-goals / acceptance criteria / changes / tests / risks / follow-up.

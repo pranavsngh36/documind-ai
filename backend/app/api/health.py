@@ -27,7 +27,7 @@ class Readiness(BaseModel):
 
 @router.get("/health", response_model=Health)
 def liveness() -> Health:
-    return Health(status="ok", version="0.9.0")
+    return Health(status="ok", version="1.0.0")
 
 
 @router.get("/ready", response_model=Readiness, responses={503: {"model": Readiness}})

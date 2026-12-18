@@ -1,0 +1,43 @@
+name: Publish read-only portfolio demo
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: documind-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Require green CI for this exact source commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          count=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?head_sha=$GITHUB_SHA&status=success" --jq '.total_count')
+          test "$count" -ge 1
+      - run: python -m scripts.build_demo --output demo-dist
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: demo-dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish static demo
+        id: deployment
+        uses: actions/deploy-pages@v4

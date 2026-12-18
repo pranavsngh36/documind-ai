@@ -2,7 +2,20 @@
 
 Document intelligence and evidence-backed Q&A with a reproducible retrieval-augmented generation (RAG) evaluation harness.
 
-**v0.9 — Phase 7: protected workspaces and operational safeguards.** Upload PDFs/TXT, research selected documents, save conversations, and inspect exact page-level citations. Evaluate the baseline and advanced retrieval configurations on a frozen synthetic corpus.
+**v1.0 — portfolio release.** Upload PDFs/TXT, research selected documents, save conversations, and inspect exact page-level citations. Evaluate the baseline and advanced retrieval configurations on a frozen synthetic corpus.
+
+## Explore the portfolio demo
+
+The static showcase replays **40 actual held-out question/configuration records**, including answers, retrieved evidence, page citations and measured quality/latency. It accepts no uploads or credentials and makes no live model calls. Build it using `python -m scripts.build_demo --output demo-dist`; see [deployment instructions](docs/deployment.md). The full research workspace remains a private, Docker-based application.
+
+| Project evidence | Verified Phase 6 result |
+|---|---:|
+| Annotated questions / measured pairs | 50 / 400 |
+| Held-out MRR@5 | 0.8333 → 0.8750 (+5% relative) |
+| Held-out Recall@5 | 87.5% → 87.5% |
+| Retrieval p50 | 19.93 → 31.33 ms |
+
+Synthetic results with hash embeddings/extractive answers, not a general accuracy claim. See [portfolio case study](docs/portfolio.md) and [full report](evaluation/reports/2026-12-19/README.md).
 
 ## Quick start
 
@@ -61,7 +74,7 @@ Native API readiness requires reachable PostgreSQL with pgvector installed and R
 
 Read [technical specification](docs/specification.md), [architecture](docs/architecture.md), [roadmap](PLANS.md), [issue backlog](docs/issues.md), and [verification](docs/verification.md). For Codex, start with [AGENTS.md](AGENTS.md) and [scoped tasks](docs/codex-tasks.md).
 
-Targets: compare chunking, vector-only vs hybrid retrieval and reranking against a human-verified 50-question dataset. Report measured Hit@5, Recall@5, MRR, citation accuracy, abstention, latency and cost. Proposed targets are not achievements.
+Targets: compare chunking, vector-only vs hybrid retrieval and reranking against a 50-question AI-annotated, span-verified synthetic dataset (not independently human reviewed). Report measured Hit@5, Recall@5, MRR, citation accuracy, abstention, latency and cost. Proposed targets are not achievements.
 
 ## Phase 2 ingestion
 
