@@ -43,7 +43,7 @@ Schedule estimates are working-day targets, not guarantees.
 - [x] Versioned persistent conversation schema and API
 - [x] Responsive document research workspace and extracted-page viewer
 - [x] Local backend and frontend checks
-- [ ] Remote persistence, browser, and regression tests
+- [x] Remote persistence, browser, and regression tests
 - [ ] Owner approves Phase 5
 
 ## Execution template
