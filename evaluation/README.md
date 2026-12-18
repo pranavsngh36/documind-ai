@@ -2,7 +2,7 @@
 
 ## Dataset and protocol
 
-Original fictional research/operations documents, authored for this project (no external documents, human annotation review or confidential data). The repository license applies. Ten two-page TXT documents, with form-feed page separators, frozen by SHA-256 in `manifest.json`. Each item has a question, answerability, expected answer, answer keys and exact document/page/Unicode-code-point spans. Negative items have null answers and no gold evidence.
+Original fictional research/operations documents, authored for this project (no external documents, human annotation review or confidential data). Ten two-page TXT documents, with form-feed page separators, frozen by SHA-256 in `manifest.json`. Each item has a question, answerability, expected answer, answer keys and exact document/page/Unicode-code-point spans. Negative items have null answers and no gold evidence.
 
 | Split | Documents | Questions | Answerable | Unanswerable | Gold spans |
 |---|---:|---:|---:|---:|---:|
@@ -39,3 +39,7 @@ The harness checks the actual worker/backend settings before upload. No network 
 ## Artifacts and limitations
 
 `selection.json` records the tuning decision; `report.json` includes source commit, corpus manifest digest, index settings, ingestion metadata, metrics and time; `report.md` summarizes results; `raw.jsonl` contains every scored response, timings and IDs. Every run is a new experiment. UUID tie-breaking and hardware can change timings or tied ranks. The synthetic templated corpus is small, public, not independently reviewed, and not representative of arbitrary documents or PDFs. The hash embedding model and reranker are lexical; PostgreSQL English full-text search is not BM25. Embedding-boundary chunking with hash vectors is not true language-model semantics. No claims about live OpenAI models, general accuracy, statistical significance or production latency.
+
+## Recorded run
+
+The [19 December 2026 report](reports/2026-12-19/README.md) includes actual measured results, compressed raw responses, machine-readable reports, the frozen selection and checksums. Recompute its results using the instructions there.

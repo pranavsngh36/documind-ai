@@ -59,7 +59,7 @@ Schedule estimates are working-day targets, not guarantees.
 - [x] Frozen 50-question corpus and document-disjoint splits
 - [x] Evaluation metrics, dev-only selection, reproducible runner and reports
 - [x] Local regression checks
-- [ ] Remote full benchmark and regression CI
+- [x] Remote full benchmark and regression CI
 - [ ] Owner approves Phase 7
 
 ## Execution template

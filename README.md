@@ -151,3 +151,20 @@ See [ADR-008](docs/decisions/008-advanced-retrieval.md).
 ## Phase 6 evaluation
 
 Reproduce the 50-question benchmark using the [evaluation instructions](evaluation/README.md). The tuning set contains 30 questions and the held-out set 20, with distinct documents. No external models or paid requests are required.
+
+### Measured results (synthetic held-out split)
+
+[Full benchmark report with raw responses and reproduction instructions](evaluation/reports/2026-12-19/README.md). Dev-only selection chose sentence chunking + hybrid RRF + lexical reranking.
+
+| Metric | Fixed vector baseline | Selected hybrid |
+|---|---:|---:|
+| Hit@5 / Recall@5 | 87.5% | 87.5% |
+| MRR@5 | 0.8333 | 0.8750 |
+| Answer-key match | 62.5% | 62.5% |
+| Grounded key match | 56.25% | 56.25% |
+| Citation gold precision | 93.33% | 93.33% |
+| Exact citation provenance | 100% (15/15) | 100% (15/15) |
+| Negative abstention | 100% (4/4) | 100% (4/4) |
+| Retrieval p50 | 19.93 ms | 31.33 ms |
+
+Held-out set: 20 questions (16 answerable, 4 unanswerable), original synthetic documents; lexical hash embeddings and extractive answers. MRR increased by 0.0417 absolute, with no recall or grounded-answer improvement and higher latency. The original production-path defaults are unchanged. This is not a real-world accuracy, semantic model or production performance claim.
