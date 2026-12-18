@@ -106,7 +106,8 @@ def build(output: Path) -> None:
         json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
     )
     print(
-        f"Demo built: {len(results)} held-out questions, {sum(len(v) for v in results.values())} verified recordings"
+        f"Demo built: {len(results)} held-out questions, "
+        f"{sum(len(v) for v in results.values())} verified recordings"
     )
 
 

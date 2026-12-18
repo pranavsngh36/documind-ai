@@ -81,7 +81,8 @@ def check(directory: Path, artifacts: Path) -> None:
             assert not errors
             browser.close()
         print(
-            "Verified all 40 replay answers, all citations/retrieved spans, no external requests/page errors, desktop/mobile layout."
+            "Verified all 40 replay answers, all citations/retrieved spans, "
+            "no external requests/page errors, desktop/mobile layout."
         )
     finally:
         server.shutdown()
