@@ -107,3 +107,40 @@ jobs:
         run: docker compose -p documind-evaluation logs
       - if: always()
         run: docker compose -p documind-evaluation down -v
+  security:
+    runs-on: ubuntu-24.04
+    env:
+      AUTH_MODE: token
+      WORKSPACE_MAX_DOCUMENTS: "2"
+      WORKSPACE_MAX_CONVERSATIONS: "1"
+      REQUESTS_PER_MINUTE: "240"
+      EXPENSIVE_REQUESTS_PER_MINUTE: "40"
+      EMBEDDING_PROVIDER: hash
+      ANSWER_PROVIDER: extractive
+      OPENAI_API_KEY: ""
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Generate temporary workspace credentials
+        run: |
+          python - <<'PY'
+          import hashlib, json, os, secrets, uuid
+          a, b = secrets.token_urlsafe(32), secrets.token_urlsafe(32)
+          print("::add-mask::" + a)
+          print("::add-mask::" + b)
+          with open(os.environ["GITHUB_ENV"], "a") as out:
+              out.write("PHASE7_TOKEN_A=" + a + "\nPHASE7_TOKEN_B=" + b + "\n")
+              hashes = {str(uuid.uuid4()): hashlib.sha256(t.encode()).hexdigest() for t in (a,b)}
+              out.write("WORKSPACE_TOKEN_HASHES=" + json.dumps(hashes) + "\n")
+          PY
+      - run: docker compose -p documind-security up --build --wait --wait-timeout 180
+      - run: |
+          pip install playwright==1.55.0
+          python -m playwright install --with-deps chromium
+      - run: python scripts/phase7_smoke.py
+      - if: failure()
+        run: docker compose -p documind-security logs
+      - if: always()
+        run: docker compose -p documind-security down -v

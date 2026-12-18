@@ -1,35 +1,70 @@
-from fastapi import Request
-from fastapi.responses import JSONResponse
+"""Reject oversize bodies before FastAPI's JSON or multipart parsers run."""
 
-from app.core.config import Settings
+import asyncio
+
+from starlette.datastructures import Headers
+from starlette.responses import JSONResponse
+from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 
-async def upload_guard(request: Request, call_next):
-    path = request.url.path.rstrip("/")
-    if request.method == "POST" and (
-        path.startswith("/api/v1/conversations")
-        or path
-        in (
-            "/api/v1/documents",
-            "/api/v1/chat",
-            "/api/v1/retrieval/search",
-        )
-    ):
-        origin = request.headers.get("origin")
-        if origin and origin not in (
-            "http://localhost:3000",
-            "http://127.0.0.1:3000",
-            "http://localhost:8000",
-            "http://127.0.0.1:8000",
+class UploadGuard:
+    def __init__(self, app: ASGIApp):
+        self.app = app
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send):
+        if scope["type"] != "http" or scope["method"] != "POST":
+            return await self.app(scope, receive, send)
+        path = scope["path"].rstrip("/")
+        if not (
+            path.startswith("/api/v1/conversations")
+            or path in ("/api/v1/documents", "/api/v1/chat", "/api/v1/retrieval/search")
         ):
-            return JSONResponse({"detail": "origin_not_allowed"}, status_code=403)
+            return await self.app(scope, receive, send)
+
+        async def reject(status, detail):
+            await JSONResponse({"detail": detail}, status_code=status)(scope, receive, send)
+
+        headers = Headers(scope=scope)
         try:
-            size = int(request.headers.get("content-length", ""))
+            declared = int(headers.get("content-length", ""))
         except ValueError:
-            return JSONResponse({"detail": "content_length_required"}, status_code=411)
-        if size <= 0:
-            return JSONResponse({"detail": "empty_body"}, status_code=400)
-        max_bytes = Settings().max_upload_bytes + 65536 if path.endswith("/documents") else 16384
-        if size > max_bytes:
-            return JSONResponse({"detail": "file_too_large"}, status_code=413)
-    return await call_next(request)
+            return await reject(411, "content_length_required")
+        if declared <= 0:
+            return await reject(400, "empty_body")
+        maximum = (
+            scope["state"]["settings"].max_upload_bytes + 65536
+            if path == "/api/v1/documents"
+            else 16384
+        )
+        if declared > maximum:
+            return await reject(413, "file_too_large")
+        expected = "multipart/form-data" if path == "/api/v1/documents" else "application/json"
+        if headers.get("content-type", "").split(";")[0].strip().lower() != expected:
+            return await reject(415, "unsupported_content_type")
+        data = bytearray()
+        try:
+            async with asyncio.timeout(30):
+                while True:
+                    message = await receive()
+                    if message["type"] == "http.disconnect":
+                        return
+                    chunk = message.get("body", b"")
+                    if len(data) + len(chunk) > maximum:
+                        return await reject(413, "file_too_large")
+                    data.extend(chunk)
+                    if not message.get("more_body"):
+                        break
+        except TimeoutError:
+            return await reject(408, "body_timeout")
+        if len(data) != declared:
+            return await reject(400, "content_length_mismatch")
+        delivered = False
+
+        async def replay() -> Message:
+            nonlocal delivered
+            if not delivered:
+                delivered = True
+                return {"type": "http.request", "body": bytes(data), "more_body": False}
+            return await receive()
+
+        await self.app(scope, replay, send)

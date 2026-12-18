@@ -1,14 +1,14 @@
 from typing import Literal
 
-from fastapi import APIRouter, Depends, Response
+from fastapi import APIRouter, Depends, Request, Response
 from pydantic import BaseModel
 
 from app.core.config import Settings
 from app.services import health
 
 
-def get_settings() -> Settings:
-    return Settings()
+def get_settings(request: Request) -> Settings:
+    return request.state.settings
 
 
 router = APIRouter(prefix="/api/v1", tags=["system"])
@@ -27,7 +27,7 @@ class Readiness(BaseModel):
 
 @router.get("/health", response_model=Health)
 def liveness() -> Health:
-    return Health(status="ok", version="0.3.0")
+    return Health(status="ok", version="0.9.0")
 
 
 @router.get("/ready", response_model=Readiness, responses={503: {"model": Readiness}})

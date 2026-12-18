@@ -15,6 +15,7 @@ type Preview = { citation: Citation; text: string };
 
 async function api<T>(path: string, init?: RequestInit): Promise<T> {
   const response = await fetch("/api/" + path, { cache: "no-store", ...init });
+  if (response.status === 401) { window.location.replace("/"); throw new Error("Sign-in required"); }
   if (response.status === 204) return undefined as T;
   const data = await response.json();
   if (!response.ok) throw new Error(typeof data.detail === "string" ? data.detail.replaceAll("_", " ") : "Request could not be processed");
@@ -31,7 +32,7 @@ async function listAll<T>(path: string): Promise<T[]> {
 const message = (error: unknown) => error instanceof Error ? error.message : "Something went wrong";
 const date = (value: string) => new Date(value).toLocaleDateString(undefined, {month: "short", day: "numeric"});
 
-export default function Workspace({ready}: {ready: boolean}) {
+export default function Workspace({ready, authenticated}: {ready: boolean; authenticated: boolean}) {
   const [docs, setDocs] = useState<Doc[]>([]);
   const [history, setHistory] = useState<Summary[]>([]);
   const [conversation, setConversation] = useState<Conversation | null>(null);
@@ -149,7 +150,7 @@ export default function Workspace({ready}: {ready: boolean}) {
     <header className="topbar">
       <button className="mobile-toggle secondary" onClick={() => setMobileNav(!mobileNav)} aria-expanded={mobileNav} aria-controls="library">Library</button>
       <div className="brand"><span className="brand-mark" aria-hidden="true">D<span>·</span></span><div><strong>DocuMind</strong><small>RESEARCH WORKSPACE</small></div></div>
-      <div className="top-meta"><span className={"connection " + (ready ? "online" : "")}><i/>{ready ? "Backend ready" : "Backend unavailable"}</span><span className="version">v0.5</span></div>
+      <div className="top-meta"><span className={"connection " + (ready ? "online" : "")}><i/>{ready ? "Backend ready" : "Backend unavailable"}</span><span className="version">v0.9</span>{authenticated && <button className="secondary small" onClick={async () => { const res = await fetch("/api/session", {method:"DELETE"}); if (res.ok) window.location.replace("/"); else setError("Sign-out failed"); }}>Sign out</button>}</div>
     </header>
     <div className="workspace-grid">
       <aside id="library" className={"library " + (mobileNav ? "mobile-open" : "")} aria-label="Document library and history">

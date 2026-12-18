@@ -60,7 +60,15 @@ Schedule estimates are working-day targets, not guarantees.
 - [x] Evaluation metrics, dev-only selection, reproducible runner and reports
 - [x] Local regression checks
 - [x] Remote full benchmark and regression CI
-- [ ] Owner approves Phase 7
+- [x] Owner approves Phase 7
+
+## Phase 7 gate
+
+- [x] Workspace authentication, ownership and tenant-scoped repositories
+- [x] Rate and resource limits, redacted request telemetry
+- [ ] Local final backend/frontend checks
+- [ ] Remote adversarial integration, browser, benchmark and regression CI
+- [ ] Owner approves Phase 8
 
 ## Execution template
 Issue ID / scope / non-goals / acceptance criteria / changes / tests / risks / follow-up.

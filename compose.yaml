@@ -26,6 +26,14 @@ services:
     command: ["python", "-m", "app.ingestion.db"]
     environment: &backend_env
       POSTGRES_HOST: db
+      AUTH_MODE: ${AUTH_MODE:-local}
+      WORKSPACE_TOKEN_HASHES: ${WORKSPACE_TOKEN_HASHES:-}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-["http://localhost:3000","http://127.0.0.1:3000","http://localhost:8000","http://127.0.0.1:8000"]}
+      REQUESTS_PER_MINUTE: ${REQUESTS_PER_MINUTE:-240}
+      EXPENSIVE_REQUESTS_PER_MINUTE: ${EXPENSIVE_REQUESTS_PER_MINUTE:-30}
+      WORKSPACE_MAX_DOCUMENTS: ${WORKSPACE_MAX_DOCUMENTS:-100}
+      WORKSPACE_MAX_BYTES: ${WORKSPACE_MAX_BYTES:-104857600}
+      WORKSPACE_MAX_CONVERSATIONS: ${WORKSPACE_MAX_CONVERSATIONS:-100}
       POSTGRES_DB: ${POSTGRES_DB:-documind}
       POSTGRES_USER: ${POSTGRES_USER:-documind}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-documind_dev}
@@ -42,6 +50,10 @@ services:
     depends_on:
       db: {condition: service_healthy}
   worker:
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    pids_limit: 128
+    mem_limit: 1g
     build: ./backend
     command: ["python", "-m", "app.ingestion.worker"]
     environment: *backend_env
@@ -50,6 +62,10 @@ services:
       migrate: {condition: service_completed_successfully}
       redis: {condition: service_healthy}
   backend:
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    pids_limit: 256
+    mem_limit: 1g
     build: ./backend
     environment: *backend_env
     ports: ["127.0.0.1:8000:8000"]
@@ -62,9 +78,14 @@ services:
       timeout: 5s
       retries: 10
   frontend:
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    pids_limit: 256
+    mem_limit: 1g
     build: ./frontend
     environment:
       API_BASE_URL: http://backend:8000
+      APP_ORIGIN: ${APP_ORIGIN:-}
     ports: ["127.0.0.1:3000:3000"]
     depends_on:
       backend: {condition: service_healthy}

@@ -8,6 +8,7 @@ from pydantic import BaseModel
 
 from app.api.health import get_settings
 from app.core.config import Settings
+from app.core.limits import QuotaExceeded
 from app.ingestion import repository
 from app.ingestion.extract import IngestionError, identify_file
 from app.ingestion.worker import notify
@@ -65,6 +66,8 @@ def upload(
                 else settings
             )
             row, duplicate = repository.submit(config, name, mime, content)
+        except QuotaExceeded as exc:
+            raise HTTPException(409, str(exc)) from None
         except psycopg.Error:
             raise HTTPException(503, "storage_unavailable") from None
         if not duplicate:

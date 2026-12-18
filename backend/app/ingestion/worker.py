@@ -9,7 +9,8 @@ from app.core.config import Settings
 from app.ingestion import repository
 from app.ingestion.chunking import advanced_chunks
 from app.ingestion.embeddings import provider_for, validate_vectors
-from app.ingestion.extract import IngestionError, extract_pages
+from app.ingestion.extract import IngestionError
+from app.ingestion.pdf_process import bounded_extract
 
 logger = logging.getLogger(__name__)
 QUEUE = "documind:ingestion:wakeup"
@@ -33,7 +34,7 @@ class LeaseLost(Exception):
 
 def process(settings: Settings, job: dict) -> None:
     try:
-        pages = extract_pages(job["content"], job["mime"], settings)
+        pages = bounded_extract(job["content"], job["mime"], settings)
         provider = provider_for(settings, job["embedding_model"])
 
         def embed(texts: list[str]) -> list[list[float]]:

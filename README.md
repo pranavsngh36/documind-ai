@@ -2,7 +2,7 @@
 
 Document intelligence and evidence-backed Q&A with a reproducible retrieval-augmented generation (RAG) evaluation harness.
 
-**Phase 6 — reproducible RAG evaluation.** Upload PDFs/TXT, research selected documents, save conversations, and inspect exact page-level citations. Evaluate the baseline and advanced retrieval configurations on a frozen synthetic corpus.
+**v0.9 — Phase 7: protected workspaces and operational safeguards.** Upload PDFs/TXT, research selected documents, save conversations, and inspect exact page-level citations. Evaluate the baseline and advanced retrieval configurations on a frozen synthetic corpus.
 
 ## Quick start
 
@@ -79,7 +79,7 @@ curl http://localhost:8000/api/v1/documents
 - Default `EMBEDDING_PROVIDER=hash` uses normalized deterministic lexical hash vectors, **not semantic embeddings**. No paid calls. Optional `EMBEDDING_PROVIDER=openai` with your own `OPENAI_API_KEY` enables `text-embedding-3-small`, 1536-dimension, billed calls that send text chunks to OpenAI. It has mocked tests, not live API verification; delete/re-upload documents when changing provider. Never mix embedding models in a retrieval run.
 - Settings are snapshotted per uploaded document; identical content returns the existing record. To reindex with new configuration, delete and upload again.
 
-The application is a loopback-only, single-workspace development release. Authentication/tenant isolation and a production-grade PDF sandbox, quotas and limits are required before exposing it publicly. Upload text is untrusted; never upload confidential material with external embeddings. OCR, tables/figures and broader real-world evaluation are future work. See [ADR-005](docs/decisions/005-ingestion.md) and [verification](docs/verification.md).
+The default mode is loopback-only and unauthenticated. Phase 7 adds optional protected workspace tokens, scoped storage and limits; a complete PDF sandbox and reviewed HTTPS perimeter remain prerequisites for public exposure. Upload text is untrusted; never upload confidential material with external embeddings. OCR, tables/figures and broader real-world evaluation are future work. See [ADR-005](docs/decisions/005-ingestion.md) and [verification](docs/verification.md).
 
 
 ## Phase 3 grounded Q&A
@@ -97,7 +97,7 @@ curl -X POST http://localhost:8000/api/v1/chat \
 - `POST /api/v1/chat` returns answer, claims, page-level citations, abstention reason and model/provider labels. `GET /api/v1/documents/{id}/pages/{page}` returns original extracted page text. Quotes are checked against real page spans, with server-computed one-based pages and Unicode code-point offsets.
 - Default `ANSWER_PROVIDER=extractive` returns directly quoted matching sentences, no API key, no invented paraphrase. It is a conservative lexical baseline, not a full conversational LLM. `RETRIEVAL_MIN_SIMILARITY=0.15` is an uncalibrated threshold.
 - Optional `ANSWER_PROVIDER=openai` with `OPENAI_API_KEY` uses structured excerpt selection (default `OPENAI_ANSWER_MODEL=gpt-5-mini`). This sends the question and bounded retrieved text to OpenAI and is billed. Both modes reject any answer claim that differs from its exact cited quote. Adapter tested with mocks only, not a live API. To use semantic query embeddings, ingest documents with `EMBEDDING_PROVIDER=openai`; existing hash-model documents continue using matching lexical embeddings.
-- Verified quote provenance does not prove relevance, completeness, factual truth or semantic accuracy. Weak-evidence cases abstain; provider/network failures are distinguished from absent evidence. The local-only app does not enforce authentication or tenant isolation; do not expose to the internet. See [ADR-006](docs/decisions/006-grounded-rag.md).
+- Verified quote provenance does not prove relevance, completeness, factual truth or semantic accuracy. Weak-evidence cases abstain; provider/network failures are distinguished from absent evidence. Local mode is unauthenticated; protected token mode requires workspace credentials. Do not expose this development stack to the internet. See [ADR-006](docs/decisions/006-grounded-rag.md).
 
 For a no-cost example upload a TXT file with “Annual leave allowance is 24 days.” and ask “What is the annual leave allowance?” This is an original synthetic example, not a real policy.
 
@@ -109,7 +109,7 @@ The responsive workspace provides multi-file upload (including drag and drop), s
 - `GET /api/v1/conversations?limit=50&offset=0` lists recent conversations; `POST /api/v1/conversations` accepts the existing AskRequest and creates a conversation; `GET /api/v1/conversations/{id}` loads all turns; `POST /api/v1/conversations/{id}/turns` appends; `DELETE /api/v1/conversations/{id}` deletes history only.
 - Each conversation supports up to 100 completed Q&A turns with a first-question title, per-turn source scope and full validated answer. Source deletion removes all conversations that used the document (including abstentions) to avoid retaining excerpts or orphan citations. A conversation deletion does not delete source documents. Both operations require confirmation in the UI.
 - The viewer displays extracted text, not the rendered original PDF. It checks exact Unicode offsets before highlighting. The original vector baseline and citation validation are unchanged from Phase 3; Phase 5 adds opt-in retrieval configurations.
-- This is not an authenticated multi-user service. History is persisted in the local PostgreSQL volume, not browser storage. Do not expose publicly; Phase 7 addresses authentication and isolation.
+- History is persisted in PostgreSQL, not browser storage. Phase 7 adds workspace ownership and protected login; default local mode remains loopback-only.
 
 See [ADR-007](docs/decisions/007-workspace.md) and [verification](docs/verification.md).
 
@@ -168,3 +168,7 @@ Reproduce the 50-question benchmark using the [evaluation instructions](evaluati
 | Retrieval p50 | 19.93 ms | 31.33 ms |
 
 Held-out set: 20 questions (16 answerable, 4 unanswerable), original synthetic documents; lexical hash embeddings and extractive answers. MRR increased by 0.0417 absolute, with no recall or grounded-answer improvement and higher latency. The original production-path defaults are unchanged. This is not a real-world accuracy, semantic model or production performance claim.
+
+## Phase 7 — security and reliability
+
+See the [security runbook](docs/security.md) for token provisioning, login, tenant ownership migration, rate limits, quotas, PDF subprocess controls, request telemetry and remaining deployment prerequisites. The default local mode is intentionally unauthenticated for development; never expose it publicly.
