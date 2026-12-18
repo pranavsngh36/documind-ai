@@ -51,7 +51,7 @@ Schedule estimates are working-day targets, not guarantees.
 - [x] Alternative bounded chunkers, persisted configuration and page spans
 - [x] PostgreSQL keyword search, RRF fusion, configurable lexical reranker and baseline API
 - [x] Local tests and frontend checks
-- [ ] Real pgvector, end-to-end comparison and browser regression tests
+- [x] Real pgvector, end-to-end comparison and browser regression tests
 - [ ] Owner approves Phase 6
 
 ## Execution template
