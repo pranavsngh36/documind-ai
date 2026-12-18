@@ -32,4 +32,11 @@ The coverage result tests the very small health/config scaffold and uses mocked 
 The owner review and Phase 2 approval remain pending.
 
 ## Phase 2 — ingestion
-Unit/API tests and the 100-page fixture, Docker smoke, lease recovery, provenance, vector dimension and deletion integration checks are configured. The hash provider is free and deterministic; OpenAI adapter is mocked, not exercised with live credentials. Phase 2 CI results will be recorded after the feature branch run. No RAG quality claims.
+Unit/API tests and the 100-page fixture, Docker smoke, lease recovery, provenance, vector dimension and deletion integration checks are configured. The hash provider is free and deterministic; OpenAI adapter is mocked, not exercised with live credentials. No RAG quality claims.
+
+- Local: 34 tests passed, 337/422 statements covered (79.86%, rounded to 80%), Ruff and format passed, frontend lint/typecheck/production build passed. Dependencies passed pip check.
+- [Phase 2 feature-branch CI run 50354261297](https://github.com/pranavsngh36/documind-ai/actions/runs/50354261297) completed successfully on a20f3be3036c078d664d3b63a9621f88e9e48f5f: backend 17s, frontend 49s, Compose smoke 2m4s.
+- Integration smoke passed PDF upload via frontend proxy, 100 pages/100 chunks, duplicate hash, 1536-dimensional vectors, exact page spans, invalid/blank files, lease recovery with stale claim fencing, transient requeue, resumed processing, and cascading delete.
+- CI reported 1.09s wall time for the generated 100-page text fixture (one small text line per page, local lexical hash vectors; not a general performance benchmark or semantic accuracy claim).
+- Docker not installed locally; remote smoke exercised real PostgreSQL, vector extension and Redis. OpenAI adapter mocked only; external API not called. GitHub Actions runtime deprecation and Starlette TestClient warnings are non-blocking.
+- Phase 2 owner approval to proceed to Phase 3 remains pending.

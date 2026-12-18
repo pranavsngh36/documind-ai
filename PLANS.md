@@ -27,7 +27,7 @@ Schedule estimates are working-day targets, not guarantees.
 - [x] Versioned migration, bounded PDF/TXT extraction and fixed chunking with page offsets
 - [x] Durable worker with retries and embedding provider interface
 - [x] Upload/list/status/delete API and basic workspace
-- [ ] Local checks and remote 100-page smoke, lease recovery, pgvector storage and deletion verification
+- [x] Local checks and remote 100-page smoke, lease recovery, pgvector storage and deletion verification
 - [ ] Owner approves Phase 3
 
 ## Execution template
