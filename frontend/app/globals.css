@@ -16,3 +16,25 @@ h1 { font-size: clamp(40px, 7vw, 70px); line-height: 1.04; letter-spacing: -.055
 .status p, .next p { color: #acb9c2; line-height: 1.5; margin: 6px 0 0; }
 h2 { margin: 0; font-size: 17px; }
 footer { color: #8f9da6; font-size: 13px; margin-top: auto; border-top: 1px solid #28343c; padding-top: 20px; }
+.workspace { border: 1px solid #35424b; border-radius: 16px; margin-top: 28px; padding: 24px; background: #18222c; }
+.workspace-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.workspace-heading h2 { font-size: 24px; letter-spacing: -.025em; }
+.workspace-heading p, .document p, .local-note, .empty { color: #a9b8c2; line-height: 1.5; font-size: 14px; margin: 6px 0; }
+.count { color: #a9b8c2; white-space: nowrap; font-size: 13px; }
+.upload-form { margin: 24px 0 8px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.upload-form label { width: 100%; font-size: 14px; font-weight: 600; }
+input[type=file] { flex: 1; min-width: 180px; padding: 8px; border: 1px solid #495861; border-radius: 8px; color: #d4e0e6; font: inherit; font-size: 14px; }
+button { border: 0; padding: 11px 16px; border-radius: 8px; background: #b6edcf; color: #123223; font: inherit; font-weight: 650; cursor: pointer; }
+button:disabled { opacity: .5; cursor: wait; }
+button:focus-visible, input:focus-visible { outline: 2px solid #b6edcf; outline-offset: 3px; }
+.feedback { min-height: 1.1em; font-size: 14px; color: #b6edcf; }
+.error { color: #ffc4ab !important; font-size: 14px; }
+.document-list { margin: 16px 0; }
+.document { display: flex; gap: 16px; align-items: center; border-top: 1px solid #35424b; padding: 16px 0; flex-wrap: wrap; }
+.document-main { flex: 1; min-width: 140px; overflow-wrap: anywhere; }
+.document h3 { font-size: 15px; margin: 0; }
+.state { font-size: 13px; text-transform: capitalize; font-weight: 650; color: #e9bd75; }
+.state.ready { color: #b6edcf; }
+.state.failed { color: #ffc4ab; }
+.secondary { background: transparent; color: #d4e0e6; border: 1px solid #495861; font-size: 13px; }
+.local-note { border-top: 1px solid #35424b; padding-top: 16px; }

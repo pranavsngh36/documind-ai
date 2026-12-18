@@ -19,9 +19,11 @@ pydantic==2.14.4
 pydantic-settings==2.16.4
 pydantic_core==2.50.5
 Pygments==2.21.0
+pypdf==7.4.1
 pytest==9.2.0
 pytest-cov==7.1.0
 python-dotenv==1.2.4
+python-multipart==0.0.37
 redis==7.4.1
 ruff==0.17.8
 starlette==1.11.0

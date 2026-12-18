@@ -10,7 +10,7 @@ client = TestClient(app)
 def test_liveness_without_dependencies():
     response = client.get("/api/v1/health")
     assert response.status_code == 200
-    assert response.json() == {"status": "ok", "version": "0.1.0"}
+    assert response.json() == {"status": "ok", "version": "0.2.0"}
 
 
 @pytest.mark.parametrize(

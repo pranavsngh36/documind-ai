@@ -20,7 +20,15 @@ Schedule estimates are working-day targets, not guarantees.
 - [x] CI workflow definition and smoke commands
 - [x] Compose runtime smoke in Docker-enabled GitHub Actions environment
 - [x] Remote code publication and actual CI run verified
-- [ ] Owner reviews Phase 1 and approves Phase 2
+- [x] Owner approves Phase 2
+
+## Phase 2 gate
+
+- [x] Versioned migration, bounded PDF/TXT extraction and fixed chunking with page offsets
+- [x] Durable worker with retries and embedding provider interface
+- [x] Upload/list/status/delete API and basic workspace
+- [ ] Local checks and remote 100-page smoke, lease recovery, pgvector storage and deletion verification
+- [ ] Owner approves Phase 3
 
 ## Execution template
 Issue ID / scope / non-goals / acceptance criteria / changes / tests / risks / follow-up.

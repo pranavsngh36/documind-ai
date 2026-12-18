@@ -1,4 +1,4 @@
-name: Phase 1 CI
+name: DocuMind CI
 on:
   push:
   pull_request:
@@ -46,6 +46,8 @@ jobs:
           curl --fail --silent --show-error http://127.0.0.1:8000/api/v1/ready
           html=$(curl --fail --silent --show-error http://127.0.0.1:3000)
           grep -q 'Backend ready' <<< "$html"
+      - name: Ingestion lifecycle integration
+        run: python3 scripts/phase2_smoke.py
       - if: failure()
         run: docker compose logs
       - if: always()

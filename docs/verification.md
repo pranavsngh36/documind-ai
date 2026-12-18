@@ -30,3 +30,6 @@ The coverage result tests the very small health/config scaffold and uses mocked 
 - Documentation-only follow-up records these results without changing tested implementation.
 
 The owner review and Phase 2 approval remain pending.
+
+## Phase 2 — ingestion
+Unit/API tests and the 100-page fixture, Docker smoke, lease recovery, provenance, vector dimension and deletion integration checks are configured. The hash provider is free and deterministic; OpenAI adapter is mocked, not exercised with live credentials. Phase 2 CI results will be recorded after the feature branch run. No RAG quality claims.

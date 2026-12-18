@@ -38,3 +38,7 @@ Use modular monolith with separate process for future worker, not microservices.
 - [ADR-002 retrieval/storage](decisions/002-retrieval.md)
 - [ADR-003 background jobs and security](decisions/003-security.md)
 - [ADR-004 evaluation](decisions/004-evaluation.md)
+
+## Phase 2 ingestion (implemented)
+
+Browser uploads through Next.js same-origin proxy or loopback FastAPI. PostgreSQL atomically inserts source bytes + queued job, keyed by SHA-256. Redis wakes the worker, which claims jobs by a lease and unique token. The worker extracts pages, splits deterministic overlapping chunks, embeds batches of 16, and atomically persists pages, chunks and vectors before marking ready. Lease expiry, bounded retries and token checks prevent stale writes. Deleting a record cascades to all indexed content. See ADR-005 for limits and tradeoffs.

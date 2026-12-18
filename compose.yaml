@@ -21,17 +21,35 @@ services:
       interval: 5s
       timeout: 3s
       retries: 15
-  backend:
+  migrate:
     build: ./backend
-    environment:
+    command: ["python", "-m", "app.ingestion.db"]
+    environment: &backend_env
       POSTGRES_HOST: db
       POSTGRES_DB: ${POSTGRES_DB:-documind}
       POSTGRES_USER: ${POSTGRES_USER:-documind}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-documind_dev}
       REDIS_URL: redis://redis:6379/0
-    ports: ["127.0.0.1:8000:8000"]
+      EMBEDDING_PROVIDER: ${EMBEDDING_PROVIDER:-hash}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      CHUNK_SIZE: ${CHUNK_SIZE:-500}
+      CHUNK_OVERLAP: ${CHUNK_OVERLAP:-100}
     depends_on:
       db: {condition: service_healthy}
+  worker:
+    build: ./backend
+    command: ["python", "-m", "app.ingestion.worker"]
+    environment: *backend_env
+    restart: unless-stopped
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      redis: {condition: service_healthy}
+  backend:
+    build: ./backend
+    environment: *backend_env
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
       redis: {condition: service_healthy}
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/ready', timeout=4)"]

@@ -1,3 +1,5 @@
+import Documents from "./documents";
+
 export const dynamic = "force-dynamic";
 
 async function getReadiness(): Promise<boolean> {
@@ -16,16 +18,16 @@ export default async function Home() {
   const ready = await getReadiness();
   return (
     <main>
-      <header><span className="mark">D</span><strong>DocuMind AI</strong><span className="version">v0.1.0</span></header>
+      <header><span className="mark">D</span><strong>DocuMind AI</strong><span className="version">v0.2.0</span></header>
       <section>
         <p className="eyebrow">DEVELOPMENT WORKSPACE</p>
         <h1>Document intelligence,<br/>grounded in evidence.</h1>
-        <p className="description">The foundation for a document research platform with traceable citations and measurable retrieval quality.</p>
+        <p className="description">Prepare documents for evidence-backed search with page-aware extraction, overlapping chunks and background indexing.</p>
         <div className="status" role="status">
           <span className={ready ? "dot online" : "dot"} />
           <div><strong>{ready ? "Backend ready" : "Backend not ready"}</strong><p>{ready ? "PostgreSQL with pgvector and Redis are responding." : "Start the local development stack, then refresh this page."}</p></div>
         </div>
-        <div className="next"><h2>Next: Document ingestion</h2><p>Upload, extraction, chunking and embeddings will arrive in Phase 2. No document data is processed in this release.</p></div>
+        <Documents />
       </section>
       <footer>DocuMind AI · Engineering preview</footer>
     </main>
