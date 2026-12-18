@@ -66,8 +66,8 @@ Schedule estimates are working-day targets, not guarantees.
 
 - [x] Workspace authentication, ownership and tenant-scoped repositories
 - [x] Rate and resource limits, redacted request telemetry
-- [ ] Local final backend/frontend checks
-- [ ] Remote adversarial integration, browser, benchmark and regression CI
+- [x] Local final backend/frontend checks
+- [x] Remote adversarial integration, browser, benchmark and regression CI
 - [ ] Owner approves Phase 8
 
 ## Execution template
