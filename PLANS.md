@@ -44,7 +44,15 @@ Schedule estimates are working-day targets, not guarantees.
 - [x] Responsive document research workspace and extracted-page viewer
 - [x] Local backend and frontend checks
 - [x] Remote persistence, browser, and regression tests
-- [ ] Owner approves Phase 5
+- [x] Owner approves Phase 5
+
+## Phase 5 gate
+
+- [x] Alternative bounded chunkers, persisted configuration and page spans
+- [x] PostgreSQL keyword search, RRF fusion, configurable lexical reranker and baseline API
+- [x] Local tests and frontend checks
+- [ ] Real pgvector, end-to-end comparison and browser regression tests
+- [ ] Owner approves Phase 6
 
 ## Execution template
 Issue ID / scope / non-goals / acceptance criteria / changes / tests / risks / follow-up.

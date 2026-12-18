@@ -2,7 +2,7 @@
 
 Document intelligence and evidence-backed Q&A with a reproducible retrieval-augmented generation (RAG) evaluation harness.
 
-**v0.4.0 — Phase 4: document research workspace.** Upload PDFs/TXT, research selected documents, save conversations, and inspect exact page-level citations. No benchmark quality claims yet.
+**v0.5.0 — Phase 5: advanced retrieval.** Upload PDFs/TXT, research selected documents, save conversations, and inspect exact page-level citations. No benchmark quality claims yet.
 
 ## Quick start
 
@@ -79,7 +79,7 @@ curl http://localhost:8000/api/v1/documents
 - Default `EMBEDDING_PROVIDER=hash` uses normalized deterministic lexical hash vectors, **not semantic embeddings**. No paid calls. Optional `EMBEDDING_PROVIDER=openai` with your own `OPENAI_API_KEY` enables `text-embedding-3-small`, 1536-dimension, billed calls that send text chunks to OpenAI. It has mocked tests, not live API verification; delete/re-upload documents when changing provider. Never mix embedding models in a retrieval run.
 - Settings are snapshotted per uploaded document; identical content returns the existing record. To reindex with new configuration, delete and upload again.
 
-The application is a loopback-only, single-workspace development release. Authentication/tenant isolation and a production-grade PDF sandbox, quotas and limits are required before exposing it publicly. Upload text is untrusted; never upload confidential material with external embeddings. OCR, tables/figures, semantic chunking, hybrid retrieval and evaluation are future work. See [ADR-005](docs/decisions/005-ingestion.md) and [verification](docs/verification.md).
+The application is a loopback-only, single-workspace development release. Authentication/tenant isolation and a production-grade PDF sandbox, quotas and limits are required before exposing it publicly. Upload text is untrusted; never upload confidential material with external embeddings. OCR, tables/figures and formal evaluation are future work. See [ADR-005](docs/decisions/005-ingestion.md) and [verification](docs/verification.md).
 
 
 ## Phase 3 grounded Q&A
@@ -108,7 +108,42 @@ The responsive workspace provides multi-file upload (including drag and drop), s
 - PostgreSQL migration 002 adds conversation summaries, ordered turns, and document-scope references. The first successful question creates a conversation; subsequent questions append a turn, including abstentions. Failed requests do not create a turn. Each question independently searches the selected documents; previous questions are not injected into the model.
 - `GET /api/v1/conversations?limit=50&offset=0` lists recent conversations; `POST /api/v1/conversations` accepts the existing AskRequest and creates a conversation; `GET /api/v1/conversations/{id}` loads all turns; `POST /api/v1/conversations/{id}/turns` appends; `DELETE /api/v1/conversations/{id}` deletes history only.
 - Each conversation supports up to 100 completed Q&A turns with a first-question title, per-turn source scope and full validated answer. Source deletion removes all conversations that used the document (including abstentions) to avoid retaining excerpts or orphan citations. A conversation deletion does not delete source documents. Both operations require confirmation in the UI.
-- The viewer displays extracted text, not the rendered original PDF. It checks exact Unicode offsets before highlighting. Scope and retrieval policies are unchanged from Phase 3.
+- The viewer displays extracted text, not the rendered original PDF. It checks exact Unicode offsets before highlighting. The original vector baseline and citation validation are unchanged from Phase 3; Phase 5 adds opt-in retrieval configurations.
 - This is not an authenticated multi-user service. History is persisted in the local PostgreSQL volume, not browser storage. Do not expose publicly; Phase 7 addresses authentication and isolation.
 
 See [ADR-007](docs/decisions/007-workspace.md) and [verification](docs/verification.md).
+
+## Phase 5 — retrieval experiments
+
+The workspace exposes chunking on new uploads and retrieval/reranking on each question. The defaults remain fixed-size chunks, exact vector retrieval and no reranker. Migration 003 backfills existing documents as fixed and adds a PostgreSQL GIN full-text expression index; existing conversation JSON loads with default strategy fields.
+
+| Chunk strategy | Behavior |
+|---|---|
+| fixed | Original word/punctuation window and overlap, unchanged. |
+| sentence | Packs sentence/line units up to the configured size; splits long units, carries bounded preceding context. |
+| semantic | Embeds adjacent sentence units, breaks on cosine topic changes below `SEMANTIC_THRESHOLD` (default 0.35) once one quarter of the chunk size is reached, and honors the same size/overlap cap. |
+
+All strategies preserve page boundaries and exact Unicode code-point offsets. Sentence boundaries are heuristic, not linguistic parsing. The default hash provider measures lexical similarity, **not semantic meaning**; semantic mode with OpenAI embeddings requires explicitly configured paid credentials and additional embedding calls. Worker leases are renewed before every batch. Semantic mode caps units at 5000 and all existing ingestion limits remain. Set `CHUNK_STRATEGY`, `CHUNK_SIZE`, `CHUNK_OVERLAP` and `SEMANTIC_THRESHOLD` in the server environment or use `POST /api/v1/documents?chunk_strategy=sentence` with multipart data. Duplicate content still returns the existing document regardless of new strategy. Compare chunking on disposable data/isolated database volumes or delete/re-upload (which deletes linked conversations).
+
+Retrieval parameters, accepted by search, chat and persistent conversation endpoints:
+
+| Parameter | Values/default |
+|---|---|
+| retrieval_mode | vector (default), keyword, hybrid |
+| reranker | none (default), lexical |
+| top_k | 1–10, default 5 |
+| candidate_pool | 10–100 per channel, default 30; vector/no reranker uses original top_k limit instead |
+| rrf_k | 1–100, default 60 |
+
+```sh
+curl -X POST http://localhost:8000/api/v1/retrieval/search \
+  -H 'Content-Type: application/json' \
+  -d '{"question":"What is the annual leave allowance?","document_ids":["DOCUMENT_UUID"],"retrieval_mode":"hybrid","reranker":"lexical","candidate_pool":30,"rrf_k":60,"top_k":5}'
+```
+
+- Keyword mode uses PostgreSQL English full-text search (`plainto_tsquery`, stemming, stopwords, AND terms, `ts_rank_cd`), not BM25; no query embedding call. Hybrid independently validates candidates from both channels and combines ranks with RRF: sum of 1/(k + rank), one contribution per unique document/chunk per channel. Keyword-only matches need not pass vector similarity; scope and source-span validation are mandatory for all candidates.
+- Lexical reranking scores 80% query-term coverage and 20% ordered-bigram coverage, with stable ties; not a neural cross-encoder. It reranks the candidate pool before selecting top-k. Evidence fields expose cosine similarity, keyword, RRF and reranker scores separately; absent channel scores are null. They are not calibrated probabilities. A hybrid embedding failure is a 503, never silently a different experiment.
+- Answers/history record retrieval configuration. Final answer validation and abstention remain in force; no claim of improved accuracy.
+- `python scripts/phase5_smoke.py` (with Compose running) compares 12 combinations on one original synthetic development fixture, checking exact evidence rank, scope, persistence, and page spans. Not a held-out evaluation or general benchmark. Phase 6 adds a frozen dataset and reproducible evaluation metrics.
+
+See [ADR-008](docs/decisions/008-advanced-retrieval.md).

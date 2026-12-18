@@ -18,6 +18,8 @@ class Settings(BaseSettings):
     max_document_chars: int = Field(default=2_000_000, ge=1000, le=5_000_000)
     chunk_size: int = Field(default=500, ge=32, le=1000)
     chunk_overlap: int = Field(default=100, ge=0, le=999)
+    chunk_strategy: Literal["fixed", "sentence", "semantic"] = "fixed"
+    semantic_threshold: float = Field(default=0.35, ge=0, le=1)
     embedding_provider: Literal["hash", "openai"] = "hash"
     openai_api_key: SecretStr | None = None
     answer_provider: Literal["extractive", "openai"] = "extractive"

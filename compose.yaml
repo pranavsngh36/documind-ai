@@ -37,6 +37,8 @@ services:
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
       CHUNK_SIZE: ${CHUNK_SIZE:-500}
       CHUNK_OVERLAP: ${CHUNK_OVERLAP:-100}
+      CHUNK_STRATEGY: ${CHUNK_STRATEGY:-fixed}
+      SEMANTIC_THRESHOLD: ${SEMANTIC_THRESHOLD:-0.35}
     depends_on:
       db: {condition: service_healthy}
   worker:

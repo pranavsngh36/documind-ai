@@ -2,9 +2,12 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
-type Doc = { id: string; name: string; status: "queued" | "processing" | "ready" | "failed"; page_count: number; chunk_count: number; size_bytes: number; embedding_model: string; error_code: string | null };
+type ChunkStrategy = "fixed" | "sentence" | "semantic";
+type RetrievalMode = "vector" | "keyword" | "hybrid";
+type Reranker = "none" | "lexical";
+type Doc = { id: string; name: string; status: "queued" | "processing" | "ready" | "failed"; page_count: number; chunk_count: number; size_bytes: number; embedding_model: string; chunk_strategy: ChunkStrategy; error_code: string | null };
 type Citation = { number: number; document_id: string; document_name: string; page: number; start_offset: number; end_offset: number; quote: string };
-type Answer = { answer: string; claims: { text: string; citation_numbers: number[] }[]; citations: Citation[]; abstained: boolean; embedding_model: string; answer_provider: string };
+type Answer = { answer: string; claims: { text: string; citation_numbers: number[] }[]; citations: Citation[]; abstained: boolean; embedding_model: string; answer_provider: string; retrieval_mode: RetrievalMode; reranker: Reranker };
 type Turn = { id: string; question: string; document_ids: string[]; result: Answer; created_at: string };
 type Summary = { id: string; title: string; updated_at: string };
 type Conversation = Summary & { turns: Turn[] };
@@ -33,6 +36,9 @@ export default function Workspace({ready}: {ready: boolean}) {
   const [history, setHistory] = useState<Summary[]>([]);
   const [conversation, setConversation] = useState<Conversation | null>(null);
   const [selected, setSelected] = useState<string[]>([]);
+  const [chunkStrategy, setChunkStrategy] = useState<ChunkStrategy | "">("");
+  const [retrievalMode, setRetrievalMode] = useState<RetrievalMode>("vector");
+  const [reranker, setReranker] = useState<Reranker>("none");
   const [question, setQuestion] = useState("");
   const [filter, setFilter] = useState("");
   const [status, setStatus] = useState("all");
@@ -80,7 +86,7 @@ export default function Workspace({ready}: {ready: boolean}) {
     setLoading(true); setError(""); closeSource();
     try {
       const data = await api<Conversation>("conversations/" + id);
-      setConversation(data); setSelected(data.turns.at(-1)?.document_ids ?? []); setQuestion(""); setMobileNav(false);
+      setConversation(data); setSelected(data.turns.at(-1)?.document_ids ?? []); setRetrievalMode(data.turns.at(-1)?.result.retrieval_mode ?? "vector"); setReranker(data.turns.at(-1)?.result.reranker ?? "none"); setQuestion(""); setMobileNav(false);
     } catch (e) { setError(message(e)); await refreshHistory(); }
     finally { setLoading(false); }
   }
@@ -98,7 +104,7 @@ export default function Workspace({ready}: {ready: boolean}) {
       if (item.size > 25 * 1024 * 1024 || !/\.(pdf|txt)$/i.test(item.name)) { outcomes.push(item.name + ": choose a PDF or TXT under 25 MiB."); continue; }
       const body = new FormData(); body.append("file", item);
       try {
-        const data = await api<{document: Doc; duplicate: boolean}>("documents", {method: "POST", body});
+        const data = await api<{document: Doc; duplicate: boolean}>("documents" + (chunkStrategy ? "?chunk_strategy=" + chunkStrategy : ""), {method: "POST", body});
         outcomes.push(item.name + (data.duplicate ? ": already indexed or queued." : ": queued."));
       } catch (e) { outcomes.push(item.name + ": " + message(e)); }
     }
@@ -122,7 +128,7 @@ export default function Workspace({ready}: {ready: boolean}) {
     try {
       const data = await api<Conversation>(conversation ? "conversations/" + conversation.id + "/turns" : "conversations", {
         method: "POST", headers: {"Content-Type": "application/json"},
-        body: JSON.stringify({question: question.trim(), document_ids: actual.map(d => d.id), top_k: 5}),
+        body: JSON.stringify({question: question.trim(), document_ids: actual.map(d => d.id), top_k: 5, retrieval_mode: retrievalMode, reranker}),
       });
       setConversation(data); setQuestion(""); await refreshHistory();
     } catch (e) { setError(message(e)); } finally { setBusy(false); }
@@ -143,7 +149,7 @@ export default function Workspace({ready}: {ready: boolean}) {
     <header className="topbar">
       <button className="mobile-toggle secondary" onClick={() => setMobileNav(!mobileNav)} aria-expanded={mobileNav} aria-controls="library">Library</button>
       <div className="brand"><span className="brand-mark" aria-hidden="true">D<span>·</span></span><div><strong>DocuMind</strong><small>RESEARCH WORKSPACE</small></div></div>
-      <div className="top-meta"><span className={"connection " + (ready ? "online" : "")}><i/>{ready ? "Backend ready" : "Backend unavailable"}</span><span className="version">v0.4</span></div>
+      <div className="top-meta"><span className={"connection " + (ready ? "online" : "")}><i/>{ready ? "Backend ready" : "Backend unavailable"}</span><span className="version">v0.5</span></div>
     </header>
     <div className="workspace-grid">
       <aside id="library" className={"library " + (mobileNav ? "mobile-open" : "")} aria-label="Document library and history">
@@ -153,6 +159,7 @@ export default function Workspace({ready}: {ready: boolean}) {
             <input ref={file} type="file" accept=".pdf,.txt" multiple id="files" className="visually-hidden" onChange={e => void upload(e.target.files)} disabled={uploading || locked}/>
             <button className="upload-button" onClick={() => file.current?.click()} disabled={uploading || locked}>{uploading ? "Uploading…" : "+ Upload documents"}</button>
             <small>PDF or TXT · up to 25 MiB each</small>
+            <label className="tiny" htmlFor="chunk-strategy">Chunking for new uploads</label><select id="chunk-strategy" value={chunkStrategy} disabled={uploading || locked} onChange={e => setChunkStrategy(e.target.value as ChunkStrategy | "")}><option value="">Server default</option><option value="fixed">Fixed size</option><option value="sentence">Sentence-aware</option><option value="semantic">Embedding boundaries</option></select>
           </div>
           <label className="visually-hidden" htmlFor="filter">Search documents</label><input id="filter" className="search" placeholder="Search documents…" value={filter} onChange={e => setFilter(e.target.value)}/>
           <label className="visually-hidden" htmlFor="status-filter">Filter by status</label><select id="status-filter" value={status} onChange={e => setStatus(e.target.value)}><option value="all">All statuses</option><option value="ready">Ready</option><option value="queued">Queued</option><option value="processing">Processing</option><option value="failed">Failed</option></select>
@@ -160,7 +167,7 @@ export default function Workspace({ready}: {ready: boolean}) {
           <p className="muted tiny">Select sources to search.</p>
           <div className="doc-list">{filtered.map(doc => <div className={"doc " + (selected.includes(doc.id) ? "selected" : "")} key={doc.id}>
             <input type="checkbox" aria-label={"Select " + doc.name} checked={selected.includes(doc.id) && doc.status === "ready"} disabled={locked || doc.status !== "ready" || (!selected.includes(doc.id) && actual.length >= 20)} onChange={e => setSelected(old => e.target.checked ? [...old, doc.id] : old.filter(id => id !== doc.id))}/>
-            <div className="doc-info"><strong title={doc.name}>{doc.name}</strong><small><span className={"state " + doc.status}>{doc.status}</span> · {doc.status === "ready" ? doc.page_count + " pages" : Math.ceil(doc.size_bytes / 1024) + " KB"}</small>{doc.error_code && <small className="error">{doc.error_code.replaceAll("_", " ")}</small>}</div>
+            <div className="doc-info"><strong title={doc.name}>{doc.name}</strong><small><span className={"state " + doc.status}>{doc.status}</span> · {doc.status === "ready" ? doc.page_count + " pages" : Math.ceil(doc.size_bytes / 1024) + " KB"} · {doc.chunk_strategy ?? "fixed"}</small>{doc.error_code && <small className="error">{doc.error_code.replaceAll("_", " ")}</small>}</div>
             <button className="icon-button" aria-label={"Delete " + doc.name} disabled={locked || uploading} onClick={() => void removeDoc(doc)}>×</button>
           </div>)}</div>
           {!filtered.length && <p className="muted tiny">{docs.length ? "No matching documents." : "Your library is empty."}</p>}
@@ -186,7 +193,7 @@ export default function Workspace({ready}: {ready: boolean}) {
             <div className="answer"><div className="answer-heading"><span className="mini-mark" aria-hidden="true">D</span><strong>DocuMind</strong><span className={turn.result.abstained ? "answer-state abstained" : "answer-state"}>{turn.result.abstained ? "Insufficient evidence" : "Cited answer"}</span></div>
               {turn.result.abstained ? <p>{turn.result.answer}</p> : turn.result.claims.map((claim, i) => <p key={i}>{claim.text} {claim.citation_numbers.map(n => <button key={n} className="citation" aria-label={"View source " + n} onClick={() => {const c = turn.result.citations.find(c => c.number === n); if (c) void view(c);}}>{n}</button>)}</p>)}
               {turn.result.citations.length > 0 && <div className="evidence-list">{turn.result.citations.map(c => <button className="evidence" key={c.number} onClick={() => void view(c)}><span className="evidence-title"><b>{c.number}</b> {c.document_name} · Page {c.page}</span><span>{c.quote}</span></button>)}</div>}
-              <small className="muted">{turn.result.answer_provider === "extractive" ? "Exact excerpts" : "Model-selected excerpts"} · {turn.result.embedding_model} · {turn.document_ids.length} selected source(s)</small>
+              <small className="muted">{turn.result.answer_provider === "extractive" ? "Exact excerpts" : "Model-selected excerpts"} · {turn.result.embedding_model} · {turn.document_ids.length} selected source(s) · {turn.result.retrieval_mode ?? "vector"}{turn.result.reranker === "lexical" ? " + lexical rerank" : ""}</small>
             </div>
           </article>)}
           {busy && <p className="notice" role="status">Searching selected documents and validating evidence…</p>}
@@ -194,6 +201,7 @@ export default function Workspace({ready}: {ready: boolean}) {
         <form className="composer" onSubmit={ask}>
           <div className="scope-line"><strong>{actual.length} source{actual.length !== 1 ? "s" : ""} selected</strong><button type="button" className="text-button mobile-toggle" onClick={() => setMobileNav(true)}>Choose sources</button><button type="button" className="text-button" disabled={locked || !selected.length} onClick={() => setSelected([])}>Clear</button></div>
           {actual.length > 0 && <div className="scope-chips">{actual.map(d => <span key={d.id}>{d.name}</span>)}</div>}
+          <div className="retrieval-options"><label>Retrieval<select aria-label="Retrieval mode" value={retrievalMode} disabled={locked} onChange={e => setRetrievalMode(e.target.value as RetrievalMode)}><option value="vector">Vector (baseline)</option><option value="keyword">Keyword</option><option value="hybrid">Hybrid (RRF)</option></select></label><label>Reranker<select aria-label="Reranker" value={reranker} disabled={locked} onChange={e => setReranker(e.target.value as Reranker)}><option value="none">None</option><option value="lexical">Lexical relevance</option></select></label></div>
           {mixed && <p className="error">Choose sources with the same embedding model.</p>}
           <label htmlFor="question" className="visually-hidden">Question</label><textarea id="question" placeholder="Ask a question about your selected documents…" rows={2} maxLength={1200} value={question} onChange={e => setQuestion(e.target.value)} disabled={locked}/>
           <div className="composer-bottom"><small className="muted">Questions are independent. History is saved locally.</small><button type="submit" className="primary" disabled={locked || mixed || !actual.length || !question.trim() || (conversation?.turns.length ?? 0) >= 100}>{busy ? "Searching…" : "Ask question ↑"}</button></div>

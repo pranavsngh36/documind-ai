@@ -7,8 +7,9 @@ from redis.exceptions import RedisError
 
 from app.core.config import Settings
 from app.ingestion import repository
+from app.ingestion.chunking import advanced_chunks
 from app.ingestion.embeddings import provider_for, validate_vectors
-from app.ingestion.extract import IngestionError, chunk_pages, extract_pages
+from app.ingestion.extract import IngestionError, extract_pages
 
 logger = logging.getLogger(__name__)
 QUEUE = "documind:ingestion:wakeup"
@@ -26,24 +27,41 @@ def notify(settings: Settings) -> None:
         logger.warning("Ingestion notification unavailable")
 
 
+class LeaseLost(Exception):
+    pass
+
+
 def process(settings: Settings, job: dict) -> None:
     try:
         pages = extract_pages(job["content"], job["mime"], settings)
-        chunks = chunk_pages(pages, job["chunk_size"], job["chunk_overlap"])
+        provider = provider_for(settings, job["embedding_model"])
+
+        def embed(texts: list[str]) -> list[list[float]]:
+            if not repository.renew(settings, job):
+                raise LeaseLost
+            vectors = provider.embed(texts)
+            validate_vectors(vectors, len(texts))
+            return vectors
+
+        chunks = advanced_chunks(
+            pages,
+            job["chunk_size"],
+            job["chunk_overlap"],
+            job.get("chunk_strategy", "fixed"),
+            job.get("semantic_threshold", 0.35),
+            embed,
+        )
         if not chunks:
             raise IngestionError("no_extractable_text")
         if len(chunks) > 2500 or any(len(chunk.text) > 12000 for chunk in chunks):
             raise IngestionError("chunk_limit")
-        provider = provider_for(settings, job["embedding_model"])
         vectors = []
         for start in range(0, len(chunks), 16):
-            if not repository.renew(settings, job):
-                return
             batch = [chunk.text for chunk in chunks[start : start + 16]]
-            embeddings = provider.embed(batch)
-            validate_vectors(embeddings, len(batch))
-            vectors.extend(embeddings)
+            vectors.extend(embed(batch))
         repository.complete(settings, job, pages, chunks, vectors)
+    except LeaseLost:
+        return
     except IngestionError as exc:
         repository.fail(settings, job, exc.code, retryable=False)
     except Exception as exc:

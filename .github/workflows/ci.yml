@@ -50,6 +50,12 @@ jobs:
         run: python3 scripts/phase2_smoke.py
       - name: Grounded Q&A integration
         run: python3 scripts/phase3_smoke.py
+      - name: Advanced chunking and retrieval integration
+        run: python3 scripts/phase5_smoke.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phase5-synthetic-comparison
+          path: phase5-artifacts/
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"

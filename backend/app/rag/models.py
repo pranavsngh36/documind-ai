@@ -3,8 +3,18 @@ from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
+RetrievalMode = Literal["vector", "keyword", "hybrid"]
+Reranker = Literal["none", "lexical"]
 
-class AskRequest(BaseModel):
+
+class RetrievalConfig(BaseModel):
+    retrieval_mode: RetrievalMode = "vector"
+    reranker: Reranker = "none"
+    candidate_pool: int = Field(default=30, ge=10, le=100)
+    rrf_k: int = Field(default=60, ge=1, le=100)
+
+
+class AskRequest(RetrievalConfig):
     model_config = ConfigDict(extra="forbid")
     question: str = Field(min_length=1, max_length=1200)
     document_ids: list[UUID] = Field(min_length=1, max_length=20)
@@ -35,10 +45,14 @@ class Evidence(BaseModel):
     start_offset: int = Field(ge=0)
     end_offset: int = Field(gt=0)
     text: str
-    similarity: float
+    similarity: float | None = None
+    keyword_score: float | None = None
+    rrf_score: float | None = None
+    rerank_score: float | None = None
+    ranking_score: float | None = None
 
 
-class SearchResult(BaseModel):
+class SearchResult(RetrievalConfig):
     embedding_model: str
     evidence: list[Evidence]
 
@@ -59,7 +73,7 @@ class AnswerClaim(BaseModel):
     citation_numbers: list[int]
 
 
-class AnswerResult(BaseModel):
+class AnswerResult(RetrievalConfig):
     answer: str
     claims: list[AnswerClaim]
     citations: list[Citation]

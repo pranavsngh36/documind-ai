@@ -35,5 +35,5 @@ export async function POST(request: Request) {
   if (!type.startsWith("multipart/form-data")) return error(415, "Multipart upload required");
   const body = await request.arrayBuffer();
   if (body.byteLength > maxBody) return error(413, "File exceeds upload limit");
-  return proxy({ method: "POST", headers: { "Content-Type": type }, body });
+  return proxy({ method: "POST", headers: { "Content-Type": type }, body }, new URL(request.url).search);
 }

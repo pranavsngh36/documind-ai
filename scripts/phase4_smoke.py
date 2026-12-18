@@ -79,6 +79,8 @@ def browser_checks():
         page.get_by_role("button", name="View source 1").click()
         expect(page.locator("mark")).to_have_text("Research allowance is 69 credits.")
         expect(page.get_by_text("Physical page 2 · extracted text")).to_be_visible()
+        page.get_by_role("combobox", name="Retrieval mode").select_option("hybrid")
+        page.get_by_role("combobox", name="Reranker").select_option("lexical")
         page.get_by_role("textbox", name="Question").fill("What is the secret launch code?")
         page.get_by_role("button", name="Ask question").click()
         expect(page.get_by_text("Insufficient evidence", exact=True)).to_be_visible(timeout=30000)
@@ -86,6 +88,8 @@ def browser_checks():
         page.get_by_role("button", name="Open conversation What is the research allowance?", exact=True).click(timeout=15000)
         expect(page.get_by_text("Insufficient evidence", exact=True)).to_be_visible()
         assert page.locator(".turn").count() == 2
+        expect(page.get_by_role("combobox", name="Retrieval mode")).to_have_value("hybrid")
+        expect(page.get_by_role("combobox", name="Reranker")).to_have_value("lexical")
         page.get_by_role("button", name="View source 1").click()
         expect(page.locator("mark")).to_be_visible()
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")

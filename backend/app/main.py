@@ -6,7 +6,7 @@ from app.api.health import router
 from app.api.rag import router as rag_router
 from app.core.upload_guard import upload_guard
 
-app = FastAPI(title="DocuMind AI", version="0.4.0")
+app = FastAPI(title="DocuMind AI", version="0.5.0")
 app.middleware("http")(upload_guard)
 app.include_router(router)
 app.include_router(documents_router)

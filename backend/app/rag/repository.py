@@ -40,3 +40,25 @@ def page_text(settings: Settings, document_id: UUID, page: int) -> dict | None:
                WHERE d.id=%s AND p.page=%s AND d.status='ready'""",
             (document_id, page),
         ).fetchone()
+
+
+def keyword(
+    settings: Settings, ids: list[UUID], model: str, question: str, limit: int
+) -> list[dict]:
+    """Rank English full-text matches; no query operators are interpreted."""
+    with connect(settings) as conn:
+        return conn.execute(
+            """WITH query AS (SELECT plainto_tsquery('english', %s) AS q)
+               SELECT d.id AS document_id,d.name AS document_name,k.ordinal,k.page,
+                      k.start_offset,k.end_offset,k.text_content AS text,
+                      substring(p.text_content from k.start_offset+1
+                        for k.end_offset-k.start_offset) AS page_span,
+                      ts_rank_cd(to_tsvector('english', k.text_content), query.q) AS keyword_score
+               FROM document_chunks k JOIN documents d ON d.id=k.document_id
+               JOIN document_pages p ON p.document_id=k.document_id AND p.page=k.page
+               CROSS JOIN query
+               WHERE d.id=ANY(%s::uuid[]) AND d.status='ready' AND d.embedding_model=%s
+                 AND to_tsvector('english', k.text_content) @@ query.q
+               ORDER BY keyword_score DESC,d.id,k.ordinal LIMIT %s""",
+            (question, ids, model, limit),
+        ).fetchall()

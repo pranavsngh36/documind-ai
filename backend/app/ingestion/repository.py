@@ -8,7 +8,7 @@ from app.ingestion.extract import Chunk, Page
 
 FIELDS = (
     "id,name,mime,sha256,size_bytes,status,page_count,chunk_count,"
-    "chunk_size,chunk_overlap,embedding_model,attempts,error_code,created_at,updated_at"
+    "chunk_size,chunk_overlap,chunk_strategy,semantic_threshold,embedding_model,attempts,error_code,created_at,updated_at"
 )
 
 
@@ -18,8 +18,8 @@ def submit(settings: Settings, name: str, mime: str, content: bytes):
         row = conn.execute(
             f"""INSERT INTO documents
             (id,name,mime,sha256,content,size_bytes,chunk_size,chunk_overlap,
-             embedding_model,max_attempts)
-            VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
+             embedding_model,max_attempts,chunk_strategy,semantic_threshold)
+            VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
             ON CONFLICT (sha256) DO NOTHING RETURNING {FIELDS}""",
             (
                 uuid.uuid4(),
@@ -32,6 +32,8 @@ def submit(settings: Settings, name: str, mime: str, content: bytes):
                 settings.chunk_overlap,
                 model_name(settings),
                 settings.job_max_attempts,
+                settings.chunk_strategy,
+                settings.semantic_threshold,
             ),
         ).fetchone()
         if row:

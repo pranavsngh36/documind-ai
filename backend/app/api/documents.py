@@ -26,6 +26,8 @@ class Document(BaseModel):
     chunk_count: int
     chunk_size: int
     chunk_overlap: int
+    chunk_strategy: Literal["fixed", "sentence", "semantic"] = "fixed"
+    semantic_threshold: float = 0.35
     embedding_model: str
     attempts: int
     error_code: str | None
@@ -43,6 +45,7 @@ def upload(
     response: Response,
     file: Annotated[UploadFile, File()],
     settings: Settings = Depends(get_settings),
+    chunk_strategy: Literal["fixed", "sentence", "semantic"] | None = None,
 ) -> Submission:
     name = (file.filename or "").replace("\\", "/").rsplit("/", 1)[-1]
     try:
@@ -56,7 +59,12 @@ def upload(
         except IngestionError as exc:
             raise HTTPException(400, exc.code) from None
         try:
-            row, duplicate = repository.submit(settings, name, mime, content)
+            config = (
+                settings.model_copy(update={"chunk_strategy": chunk_strategy})
+                if chunk_strategy
+                else settings
+            )
+            row, duplicate = repository.submit(config, name, mime, content)
         except psycopg.Error:
             raise HTTPException(503, "storage_unavailable") from None
         if not duplicate:

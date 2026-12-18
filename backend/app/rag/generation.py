@@ -56,7 +56,14 @@ class ExtractiveGenerator:
                 quote = sentence.strip()
                 if 8 <= len(quote) <= 1200 and relevant(question, quote):
                     candidates.append(
-                        (len(terms(question) & terms(quote)), source.similarity, quote, source)
+                        (
+                            len(terms(question) & terms(quote)),
+                            source.ranking_score
+                            if source.ranking_score is not None
+                            else (source.similarity or 0.0),
+                            quote,
+                            source,
+                        )
                     )
         candidates.sort(key=lambda item: (-item[0], -item[1]))
         claims = []
@@ -149,6 +156,7 @@ def abstain(settings: Settings, result: SearchResult, reason: str) -> AnswerResu
         reason=reason,
         embedding_model=result.embedding_model,
         answer_provider=settings.answer_provider,
+        **result.model_dump(include={"retrieval_mode", "reranker", "candidate_pool", "rrf_k"}),
     )
 
 
@@ -209,4 +217,5 @@ def build_answer(settings: Settings, question: str, result: SearchResult) -> Ans
         reason=None,
         embedding_model=result.embedding_model,
         answer_provider=settings.answer_provider,
+        **result.model_dump(include={"retrieval_mode", "reranker", "candidate_pool", "rrf_k"}),
     )
