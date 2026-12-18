@@ -83,7 +83,7 @@ def browser_checks():
         page.get_by_role("button", name="Ask question").click()
         expect(page.get_by_text("Insufficient evidence", exact=True)).to_be_visible(timeout=30000)
         page.reload()
-        page.get_by_role("button", name="What is the research allowance?").click(timeout=15000)
+        page.get_by_role("button", name="Open conversation What is the research allowance?", exact=True).click(timeout=15000)
         expect(page.get_by_text("Insufficient evidence", exact=True)).to_be_visible()
         assert page.locator(".turn").count() == 2
         page.get_by_role("button", name="View source 1").click()

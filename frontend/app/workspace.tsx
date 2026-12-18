@@ -169,7 +169,7 @@ export default function Workspace({ready}: {ready: boolean}) {
           <div className="section-heading"><h2>Conversations</h2><button className="secondary small" disabled={locked} onClick={newChat}>+ New</button></div>
           {!history.length && <p className="muted tiny">Saved research appears here after your first answer.</p>}
           {history.map(item => <div key={item.id} className={"history-row " + (conversation?.id === item.id ? "active" : "")}>
-            <button className="history-link" disabled={locked} onClick={() => void openChat(item.id)} aria-current={conversation?.id === item.id ? "true" : undefined}><span>{item.title}</span><small>{date(item.updated_at)}</small></button>
+            <button className="history-link" aria-label={"Open conversation " + item.title} disabled={locked} onClick={() => void openChat(item.id)} aria-current={conversation?.id === item.id ? "true" : undefined}><span>{item.title}</span><small>{date(item.updated_at)}</small></button>
             <button className="icon-button" aria-label={"Delete conversation " + item.title} disabled={locked} onClick={() => void deleteChat(item.id)}>×</button>
           </div>)}
         </div>
