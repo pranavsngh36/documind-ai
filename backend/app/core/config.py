@@ -20,6 +20,9 @@ class Settings(BaseSettings):
     chunk_overlap: int = Field(default=100, ge=0, le=999)
     embedding_provider: Literal["hash", "openai"] = "hash"
     openai_api_key: SecretStr | None = None
+    answer_provider: Literal["extractive", "openai"] = "extractive"
+    openai_answer_model: str = Field(default="gpt-5-mini", min_length=1, max_length=100)
+    retrieval_min_similarity: float = Field(default=0.15, ge=0, le=1)
     job_max_attempts: int = Field(default=3, ge=1, le=5)
     job_lease_seconds: int = Field(default=600, ge=60, le=3600)
 
@@ -27,7 +30,7 @@ class Settings(BaseSettings):
     def validate_ingestion(self) -> "Settings":
         if self.chunk_overlap >= self.chunk_size:
             raise ValueError("chunk_overlap must be less than chunk_size")
-        if self.embedding_provider == "openai" and (
+        if (self.embedding_provider == "openai" or self.answer_provider == "openai") and (
             not self.openai_api_key or not self.openai_api_key.get_secret_value()
         ):
             raise ValueError("OpenAI provider requires OPENAI_API_KEY")

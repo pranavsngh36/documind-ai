@@ -42,3 +42,7 @@ Use modular monolith with separate process for future worker, not microservices.
 ## Phase 2 ingestion (implemented)
 
 Browser uploads through Next.js same-origin proxy or loopback FastAPI. PostgreSQL atomically inserts source bytes + queued job, keyed by SHA-256. Redis wakes the worker, which claims jobs by a lease and unique token. The worker extracts pages, splits deterministic overlapping chunks, embeds batches of 16, and atomically persists pages, chunks and vectors before marking ready. Lease expiry, bounded retries and token checks prevent stale writes. Deleting a record cascades to all indexed content. See ADR-005 for limits and tradeoffs.
+
+## Phase 3 baseline retrieval (implemented)
+
+Explicit ready-document scope → matching query embedding provider → exact pgvector cosine search → threshold and page-span validation → extractive generator (or optional structured OpenAI excerpt selector) → strict source/quote validation → answer with numbered citations or abstention. Next.js previews the referenced extracted page. No freeform synthesis, authentication or persistent conversation. See ADR-006.

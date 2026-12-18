@@ -1,5 +1,6 @@
 "use client";
 
+import Chat from "./chat";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 type Document = {
@@ -55,7 +56,7 @@ export default function Documents() {
     } catch { setNotice("Unable to delete document."); }
   }
 
-  return <div className="workspace">
+  return <> <div className="workspace">
     <div className="workspace-heading"><div><h2>Documents</h2><p>Upload text-based PDF or UTF-8 TXT files, up to 25 MB.</p></div>
       <span className="count">{docs.length} shown</span></div>
     <form onSubmit={upload} className="upload-form">
@@ -73,6 +74,6 @@ export default function Documents() {
         <p>{doc.status === "ready" ? `${doc.page_count} pages · ${doc.chunk_count} chunks` : `Attempts: ${doc.attempts}`}</p></div>
       <button className="secondary" onClick={() => void remove(doc)} aria-label={`Delete ${doc.name}`}>Delete</button>
     </article>)}</div>
-    <p className="local-note">Local workspace only. Authentication and semantic question answering are not available yet.</p>
-  </div>;
+    <p className="local-note">Local workspace only. Authentication and public deployment are not available yet.</p>
+  </div><Chat documents={docs.filter(doc => doc.status === "ready")}/></>;
 }

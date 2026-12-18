@@ -28,7 +28,15 @@ Schedule estimates are working-day targets, not guarantees.
 - [x] Durable worker with retries and embedding provider interface
 - [x] Upload/list/status/delete API and basic workspace
 - [x] Local checks and remote 100-page smoke, lease recovery, pgvector storage and deletion verification
-- [ ] Owner approves Phase 3
+- [x] Owner approves Phase 3
+
+## Phase 3 gate
+
+- [x] Scoped exact pgvector retrieval with model consistency and page-span verification
+- [x] Conservative grounded answer generation, citations, and abstention
+- [x] Question form and clickable extracted-page preview
+- [ ] Local and remote end-to-end verification before publication
+- [ ] Owner approves Phase 4
 
 ## Execution template
 Issue ID / scope / non-goals / acceptance criteria / changes / tests / risks / follow-up.

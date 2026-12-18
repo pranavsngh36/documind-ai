@@ -40,3 +40,6 @@ Unit/API tests and the 100-page fixture, Docker smoke, lease recovery, provenanc
 - CI reported 1.09s wall time for the generated 100-page text fixture (one small text line per page, local lexical hash vectors; not a general performance benchmark or semantic accuracy claim).
 - Docker not installed locally; remote smoke exercised real PostgreSQL, vector extension and Redis. OpenAI adapter mocked only; external API not called. GitHub Actions runtime deprecation and Starlette TestClient warnings are non-blocking.
 - Phase 2 owner approval to proceed to Phase 3 remains pending.
+
+## Phase 3 — grounded Q&A
+Local test suite and Docker end-to-end smoke cover document scope, retrieval, validated citation spans, abstention, provider failures and model-output rejection. OpenAI adapter exercised with mocked transport only. Remote results will be recorded after branch CI.

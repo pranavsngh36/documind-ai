@@ -2,7 +2,7 @@
 
 Document intelligence and evidence-backed Q&A with a reproducible retrieval-augmented generation (RAG) evaluation harness.
 
-**v0.2.0 — Phase 2: asynchronous document ingestion.** Upload text PDFs or UTF-8 TXT, monitor jobs, and persist page-aware chunks and vectors. No retrieval, AI answers or benchmark results yet.
+**v0.3.0 — Phase 3: grounded document Q&A.** Upload PDFs/TXT and ask questions against selected ready documents, with exact page-level citations and abstention. No benchmark quality claims yet.
 
 ## Quick start
 
@@ -79,4 +79,24 @@ curl http://localhost:8000/api/v1/documents
 - Default `EMBEDDING_PROVIDER=hash` uses normalized deterministic lexical hash vectors, **not semantic embeddings**. No paid calls. Optional `EMBEDDING_PROVIDER=openai` with your own `OPENAI_API_KEY` enables `text-embedding-3-small`, 1536-dimension, billed calls that send text chunks to OpenAI. It has mocked tests, not live API verification; delete/re-upload documents when changing provider. Never mix embedding models in a retrieval run.
 - Settings are snapshotted per uploaded document; identical content returns the existing record. To reindex with new configuration, delete and upload again.
 
-Phase 2 is a loopback-only, single-workspace development release. Authentication/tenant isolation and a production-grade PDF sandbox, quotas and limits are required before exposing it publicly. Upload text is untrusted; never upload confidential material with external embeddings. OCR, tables/figures, semantic chunking, retrieval, generation and evaluation are future work. See [ADR-005](docs/decisions/005-ingestion.md) and [verification](docs/verification.md).
+The application is a loopback-only, single-workspace development release. Authentication/tenant isolation and a production-grade PDF sandbox, quotas and limits are required before exposing it publicly. Upload text is untrusted; never upload confidential material with external embeddings. OCR, tables/figures, semantic chunking, hybrid retrieval, conversation history and evaluation are future work. See [ADR-005](docs/decisions/005-ingestion.md) and [verification](docs/verification.md).
+
+
+## Phase 3 grounded Q&A
+
+Select one or more ready documents in the local question workspace and ask a question. The result includes numbered citations; click one to inspect its extracted source page with the exact quote highlighted.
+
+```sh
+# Replace DOCUMENT_UUID with a ready document ID from GET /api/v1/documents.
+curl -X POST http://localhost:8000/api/v1/chat \
+  -H 'Content-Type: application/json' \
+  -d '{"question":"What is the annual leave allowance?","document_ids":["DOCUMENT_UUID"],"top_k":5}'
+```
+
+- `POST /api/v1/retrieval/search` uses the same request body and returns ranked source chunks with cosine similarity. Both endpoints require explicit ready document IDs (1–20); they reject mixed embedding models, unknown IDs and unready records. Top-k is 1–10.
+- `POST /api/v1/chat` returns answer, claims, page-level citations, abstention reason and model/provider labels. `GET /api/v1/documents/{id}/pages/{page}` returns original extracted page text. Quotes are checked against real page spans, with server-computed one-based pages and Unicode code-point offsets.
+- Default `ANSWER_PROVIDER=extractive` returns directly quoted matching sentences, no API key, no invented paraphrase. It is a conservative lexical baseline, not a full conversational LLM. `RETRIEVAL_MIN_SIMILARITY=0.15` is an uncalibrated threshold.
+- Optional `ANSWER_PROVIDER=openai` with `OPENAI_API_KEY` uses structured excerpt selection (default `OPENAI_ANSWER_MODEL=gpt-5-mini`). This sends the question and bounded retrieved text to OpenAI and is billed. Both modes reject any answer claim that differs from its exact cited quote. Adapter tested with mocks only, not a live API. To use semantic query embeddings, ingest documents with `EMBEDDING_PROVIDER=openai`; existing hash-model documents continue using matching lexical embeddings.
+- Verified quote provenance does not prove relevance, completeness, factual truth or semantic accuracy. Weak-evidence cases abstain; provider/network failures are distinguished from absent evidence. The local-only app does not enforce authentication or tenant isolation; do not expose to the internet. See [ADR-006](docs/decisions/006-grounded-rag.md).
+
+For a no-cost example upload a TXT file with “Annual leave allowance is 24 days.” and ask “What is the annual leave allowance?” This is an original synthetic example, not a real policy.

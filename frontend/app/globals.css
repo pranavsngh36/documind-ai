@@ -38,3 +38,22 @@ button:focus-visible, input:focus-visible { outline: 2px solid #b6edcf; outline-
 .state.failed { color: #ffc4ab; }
 .secondary { background: transparent; color: #d4e0e6; border: 1px solid #495861; font-size: 13px; }
 .local-note { border-top: 1px solid #35424b; padding-top: 16px; }
+.question-workspace { padding: 24px; }
+.scope { border: 1px solid #35424b; border-radius: 10px; margin: 22px 0; padding: 12px 16px; max-height: 240px; overflow: auto; }
+.scope legend { color: #b6edcf; font-size: 14px; font-weight: 650; }
+.scope-option { display: flex; align-items: center; gap: 10px; padding: 9px 0; cursor: pointer; overflow-wrap: anywhere; font-size: 14px; }
+.scope-option input { accent-color: #b6edcf; width: 17px; height: 17px; flex-shrink: 0; }
+.scope-option small { display: block; color: #a9b8c2; font-size: 12px; margin-top: 3px; }
+.question-label { display: block; margin-bottom: 8px; font-size: 14px; font-weight: 650; }
+textarea { width: 100%; border: 1px solid #495861; background: #10161e; color: #e4e9ec; font: inherit; border-radius: 10px; resize: vertical; padding: 14px; margin-bottom: 14px; }
+textarea:focus-visible { outline: 2px solid #b6edcf; outline-offset: 2px; }
+.answer-box { margin-top: 24px; padding: 20px; border: 1px solid #35424b; border-radius: 12px; background: #10161e; overflow-wrap: anywhere; line-height: 1.65; }
+.answer-box h3 { font-size: 18px; margin: 8px 0; }
+.asked { color: #b6edcf; font-weight: 650; }
+.citation-button { padding: 2px 6px; font-size: 13px; margin: 0 3px; }
+.source-card { border-top: 1px solid #35424b; padding: 12px 0; }
+.source-link { padding: 0; background: none; color: #b6edcf; text-align: left; text-decoration: underline; font-size: 14px; }
+.source-card blockquote { border-left: 2px solid #58776a; margin: 8px 0 0; padding-left: 12px; font-size: 14px; color: #a9b8c2; }
+.page-preview { background: #18222c; border: 1px solid #35424b; border-radius: 10px; padding: 14px; margin-top: 14px; }
+.page-text { white-space: pre-wrap; max-height: 360px; overflow: auto; font-size: 14px; }
+mark { background: #b6edcf; color: #123223; }

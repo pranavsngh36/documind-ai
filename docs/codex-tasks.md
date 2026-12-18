@@ -11,7 +11,7 @@ Create migrations and bounded PDF/TXT parser with page provenance, duplicate has
 ## CDM-006–007 — Job and chunk pipeline (Phase 2; approved)
 Introduce retry-safe worker, fixed chunker with overlap and source offsets, embedding provider interface/test doubles, batched indexing. Validate 100-page PDF and job idempotency. No chat endpoint.
 
-## CDM-008–009 — Baseline retrieval (Phase 3; gated)
+## CDM-008–009 — Baseline retrieval (Phase 3; approved)
 Implement owner/document-scoped vector retrieval, structured citations, constrained prompt and abstention path. Test cross-scope negative cases with fixtures. Do not add reranking before baseline metrics exist.
 
 Each later issue uses the same pattern: acceptance criterion and test first, actual results only.
