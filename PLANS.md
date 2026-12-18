@@ -52,7 +52,15 @@ Schedule estimates are working-day targets, not guarantees.
 - [x] PostgreSQL keyword search, RRF fusion, configurable lexical reranker and baseline API
 - [x] Local tests and frontend checks
 - [x] Real pgvector, end-to-end comparison and browser regression tests
-- [ ] Owner approves Phase 6
+- [x] Owner approves Phase 6
+
+## Phase 6 gate
+
+- [x] Frozen 50-question corpus and document-disjoint splits
+- [x] Evaluation metrics, dev-only selection, reproducible runner and reports
+- [x] Local regression checks
+- [ ] Remote full benchmark and regression CI
+- [ ] Owner approves Phase 7
 
 ## Execution template
 Issue ID / scope / non-goals / acceptance criteria / changes / tests / risks / follow-up.

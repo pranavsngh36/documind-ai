@@ -1,0 +1,354 @@
+[
+  {
+    "id": "gale-1",
+    "question": "What is the Gale buoy data download interval?",
+    "answerable": true,
+    "expected_answer": "17 days",
+    "answer_keys": [
+      "17 days"
+    ],
+    "evidence": [
+      {
+        "document": "gale",
+        "page": 1,
+        "start_offset": 38,
+        "end_offset": 86,
+        "quote": "The Gale buoy data download interval is 17 days."
+      }
+    ]
+  },
+  {
+    "id": "gale-2",
+    "question": "What is the latest time Gale boats may depart?",
+    "answerable": true,
+    "expected_answer": "06:40",
+    "answer_keys": [
+      "06:40"
+    ],
+    "evidence": [
+      {
+        "document": "gale",
+        "page": 1,
+        "start_offset": 197,
+        "end_offset": 237,
+        "quote": "The Gale boat departure cutoff is 06:40."
+      }
+    ]
+  },
+  {
+    "id": "gale-3",
+    "question": "How long is the Gale survey archive retained?",
+    "answerable": true,
+    "expected_answer": "27 months",
+    "answer_keys": [
+      "27 months"
+    ],
+    "evidence": [
+      {
+        "document": "gale",
+        "page": 2,
+        "start_offset": 339,
+        "end_offset": 393,
+        "quote": "The Gale survey archive retention period is 27 months."
+      }
+    ]
+  },
+  {
+    "id": "gale-4",
+    "question": "What are the Gale sonar kit loan limit and deposit?",
+    "answerable": true,
+    "expected_answer": "7 days; 95 credits",
+    "answer_keys": [
+      "7 days",
+      "95 credits"
+    ],
+    "evidence": [
+      {
+        "document": "gale",
+        "page": 1,
+        "start_offset": 380,
+        "end_offset": 420,
+        "quote": "The Gale sonar kit loan limit is 7 days."
+      },
+      {
+        "document": "gale",
+        "page": 2,
+        "start_offset": 35,
+        "end_offset": 81,
+        "quote": "The Gale sonar kit loan deposit is 95 credits."
+      }
+    ]
+  },
+  {
+    "id": "gale-5",
+    "question": "What is the Gale survey vessel registration number?",
+    "answerable": false,
+    "expected_answer": null,
+    "answer_keys": [],
+    "evidence": []
+  },
+  {
+    "id": "harbor-1",
+    "question": "What is the Harbor manuscript retrieval target?",
+    "answerable": true,
+    "expected_answer": "13 working days",
+    "answer_keys": [
+      "13 working days"
+    ],
+    "evidence": [
+      {
+        "document": "harbor",
+        "page": 1,
+        "start_offset": 30,
+        "end_offset": 88,
+        "quote": "The Harbor manuscript retrieval target is 13 working days."
+      }
+    ]
+  },
+  {
+    "id": "harbor-2",
+    "question": "At what time does the Harbor reading desk begin service?",
+    "answerable": true,
+    "expected_answer": "08:45",
+    "answer_keys": [
+      "08:45"
+    ],
+    "evidence": [
+      {
+        "document": "harbor",
+        "page": 1,
+        "start_offset": 196,
+        "end_offset": 235,
+        "quote": "The Harbor reading desk opens at 08:45."
+      }
+    ]
+  },
+  {
+    "id": "harbor-3",
+    "question": "What is the Harbor scan request turnaround?",
+    "answerable": true,
+    "expected_answer": "5 working days",
+    "answer_keys": [
+      "5 working days"
+    ],
+    "evidence": [
+      {
+        "document": "harbor",
+        "page": 2,
+        "start_offset": 343,
+        "end_offset": 396,
+        "quote": "The Harbor scan request turnaround is 5 working days."
+      }
+    ]
+  },
+  {
+    "id": "harbor-4",
+    "question": "What are the Harbor microfilm viewer reservation limit and deposit?",
+    "answerable": true,
+    "expected_answer": "3 hours; 15 credits",
+    "answer_keys": [
+      "3 hours",
+      "15 credits"
+    ],
+    "evidence": [
+      {
+        "document": "harbor",
+        "page": 1,
+        "start_offset": 400,
+        "end_offset": 457,
+        "quote": "The Harbor microfilm viewer reservation limit is 3 hours."
+      },
+      {
+        "document": "harbor",
+        "page": 2,
+        "start_offset": 32,
+        "end_offset": 94,
+        "quote": "The Harbor microfilm viewer reservation deposit is 15 credits."
+      }
+    ]
+  },
+  {
+    "id": "harbor-5",
+    "question": "What is the Harbor archive construction date?",
+    "answerable": false,
+    "expected_answer": null,
+    "answer_keys": [],
+    "evidence": []
+  },
+  {
+    "id": "iris-1",
+    "question": "What is the Iris irrigation inspection interval?",
+    "answerable": true,
+    "expected_answer": "11 days",
+    "answer_keys": [
+      "11 days"
+    ],
+    "evidence": [
+      {
+        "document": "iris",
+        "page": 1,
+        "start_offset": 36,
+        "end_offset": 87,
+        "quote": "The Iris irrigation inspection interval is 11 days."
+      }
+    ]
+  },
+  {
+    "id": "iris-2",
+    "question": "When do Iris nutrient samples have to arrive?",
+    "answerable": true,
+    "expected_answer": "Monday at 10:15",
+    "answer_keys": [
+      "Monday at 10:15"
+    ],
+    "evidence": [
+      {
+        "document": "iris",
+        "page": 1,
+        "start_offset": 164,
+        "end_offset": 228,
+        "quote": "The Iris nutrient sample submission deadline is Monday at 10:15."
+      }
+    ]
+  },
+  {
+    "id": "iris-3",
+    "question": "How long does the Iris plant image archive retain records?",
+    "answerable": true,
+    "expected_answer": "22 months",
+    "answer_keys": [
+      "22 months"
+    ],
+    "evidence": [
+      {
+        "document": "iris",
+        "page": 2,
+        "start_offset": 345,
+        "end_offset": 404,
+        "quote": "The Iris plant image archive retention period is 22 months."
+      }
+    ]
+  },
+  {
+    "id": "iris-4",
+    "question": "What are the Iris growth cabinet reservation limit and deposit?",
+    "answerable": true,
+    "expected_answer": "8 days; 55 credits",
+    "answer_keys": [
+      "8 days",
+      "55 credits"
+    ],
+    "evidence": [
+      {
+        "document": "iris",
+        "page": 1,
+        "start_offset": 344,
+        "end_offset": 396,
+        "quote": "The Iris growth cabinet reservation limit is 8 days."
+      },
+      {
+        "document": "iris",
+        "page": 2,
+        "start_offset": 35,
+        "end_offset": 93,
+        "quote": "The Iris growth cabinet reservation deposit is 55 credits."
+      }
+    ]
+  },
+  {
+    "id": "iris-5",
+    "question": "What is the Iris greenhouse glass supplier?",
+    "answerable": false,
+    "expected_answer": null,
+    "answer_keys": [],
+    "evidence": []
+  },
+  {
+    "id": "juniper-1",
+    "question": "What is the Juniper instrument warmup duration?",
+    "answerable": true,
+    "expected_answer": "35 minutes",
+    "answer_keys": [
+      "35 minutes"
+    ],
+    "evidence": [
+      {
+        "document": "juniper",
+        "page": 1,
+        "start_offset": 40,
+        "end_offset": 93,
+        "quote": "The Juniper instrument warmup duration is 35 minutes."
+      }
+    ]
+  },
+  {
+    "id": "juniper-2",
+    "question": "How frequently are Juniper reference specimens reviewed?",
+    "answerable": true,
+    "expected_answer": "19 days",
+    "answer_keys": [
+      "19 days"
+    ],
+    "evidence": [
+      {
+        "document": "juniper",
+        "page": 1,
+        "start_offset": 169,
+        "end_offset": 227,
+        "quote": "The Juniper reference specimen review interval is 19 days."
+      }
+    ]
+  },
+  {
+    "id": "juniper-3",
+    "question": "What is the Juniper technical report request turnaround?",
+    "answerable": true,
+    "expected_answer": "12 working days",
+    "answer_keys": [
+      "12 working days"
+    ],
+    "evidence": [
+      {
+        "document": "juniper",
+        "page": 2,
+        "start_offset": 381,
+        "end_offset": 448,
+        "quote": "The Juniper technical report request turnaround is 12 working days."
+      }
+    ]
+  },
+  {
+    "id": "juniper-4",
+    "question": "What are the Juniper microscopy station reservation limit and deposit?",
+    "answerable": true,
+    "expected_answer": "9 hours; 85 credits",
+    "answer_keys": [
+      "9 hours",
+      "85 credits"
+    ],
+    "evidence": [
+      {
+        "document": "juniper",
+        "page": 1,
+        "start_offset": 368,
+        "end_offset": 428,
+        "quote": "The Juniper microscopy station reservation limit is 9 hours."
+      },
+      {
+        "document": "juniper",
+        "page": 2,
+        "start_offset": 39,
+        "end_offset": 104,
+        "quote": "The Juniper microscopy station reservation deposit is 85 credits."
+      }
+    ]
+  },
+  {
+    "id": "juniper-5",
+    "question": "What is the Juniper microscope serial number?",
+    "answerable": false,
+    "expected_answer": null,
+    "answer_keys": [],
+    "evidence": []
+  }
+]

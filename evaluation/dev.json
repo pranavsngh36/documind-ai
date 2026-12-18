@@ -1,0 +1,530 @@
+[
+  {
+    "id": "aurora-1",
+    "question": "When does the Aurora telescope reservation window open?",
+    "answerable": true,
+    "expected_answer": "14 days",
+    "answer_keys": [
+      "14 days"
+    ],
+    "evidence": [
+      {
+        "document": "aurora",
+        "page": 1,
+        "start_offset": 40,
+        "end_offset": 111,
+        "quote": "The Aurora telescope reservation window opens 14 days before a session."
+      }
+    ]
+  },
+  {
+    "id": "aurora-2",
+    "question": "How frequently is Aurora calibration performed?",
+    "answerable": true,
+    "expected_answer": "45 minutes",
+    "answer_keys": [
+      "45 minutes"
+    ],
+    "evidence": [
+      {
+        "document": "aurora",
+        "page": 1,
+        "start_offset": 247,
+        "end_offset": 293,
+        "quote": "The Aurora calibration interval is 45 minutes."
+      }
+    ]
+  },
+  {
+    "id": "aurora-3",
+    "question": "How long are Aurora image archive records retained?",
+    "answerable": true,
+    "expected_answer": "18 months",
+    "answer_keys": [
+      "18 months"
+    ],
+    "evidence": [
+      {
+        "document": "aurora",
+        "page": 2,
+        "start_offset": 503,
+        "end_offset": 558,
+        "quote": "The Aurora image archive retention period is 18 months."
+      }
+    ]
+  },
+  {
+    "id": "aurora-4",
+    "question": "What are the Aurora equipment loan limit and deposit?",
+    "answerable": true,
+    "expected_answer": "3 nights; 120 credits",
+    "answer_keys": [
+      "3 nights",
+      "120 credits"
+    ],
+    "evidence": [
+      {
+        "document": "aurora",
+        "page": 1,
+        "start_offset": 628,
+        "end_offset": 672,
+        "quote": "The Aurora equipment loan limit is 3 nights."
+      },
+      {
+        "document": "aurora",
+        "page": 2,
+        "start_offset": 26,
+        "end_offset": 75,
+        "quote": "The Aurora equipment loan deposit is 120 credits."
+      }
+    ]
+  },
+  {
+    "id": "aurora-5",
+    "question": "What is the Aurora telescope mirror manufacturer?",
+    "answerable": false,
+    "expected_answer": null,
+    "answer_keys": [],
+    "evidence": []
+  },
+  {
+    "id": "birch-1",
+    "question": "What is the Birch general book loan period?",
+    "answerable": true,
+    "expected_answer": "21 days",
+    "answer_keys": [
+      "21 days"
+    ],
+    "evidence": [
+      {
+        "document": "birch",
+        "page": 1,
+        "start_offset": 39,
+        "end_offset": 85,
+        "quote": "The Birch general book loan period is 21 days."
+      }
+    ]
+  },
+  {
+    "id": "birch-2",
+    "question": "At what time does the Birch reading room shut?",
+    "answerable": true,
+    "expected_answer": "19:30",
+    "answer_keys": [
+      "19:30"
+    ],
+    "evidence": [
+      {
+        "document": "birch",
+        "page": 1,
+        "start_offset": 247,
+        "end_offset": 286,
+        "quote": "The Birch reading room closes at 19:30."
+      }
+    ]
+  },
+  {
+    "id": "birch-3",
+    "question": "What is the Birch digitization request turnaround?",
+    "answerable": true,
+    "expected_answer": "8 working days",
+    "answer_keys": [
+      "8 working days"
+    ],
+    "evidence": [
+      {
+        "document": "birch",
+        "page": 2,
+        "start_offset": 426,
+        "end_offset": 486,
+        "quote": "The Birch digitization request turnaround is 8 working days."
+      }
+    ]
+  },
+  {
+    "id": "birch-4",
+    "question": "What are the Birch equipment kit loan limit and deposit?",
+    "answerable": true,
+    "expected_answer": "5 days; 30 credits",
+    "answer_keys": [
+      "5 days",
+      "30 credits"
+    ],
+    "evidence": [
+      {
+        "document": "birch",
+        "page": 1,
+        "start_offset": 510,
+        "end_offset": 555,
+        "quote": "The Birch equipment kit loan limit is 5 days."
+      },
+      {
+        "document": "birch",
+        "page": 2,
+        "start_offset": 36,
+        "end_offset": 87,
+        "quote": "The Birch equipment kit loan deposit is 30 credits."
+      }
+    ]
+  },
+  {
+    "id": "birch-5",
+    "question": "Who is the Birch library architect?",
+    "answerable": false,
+    "expected_answer": null,
+    "answer_keys": [],
+    "evidence": []
+  },
+  {
+    "id": "cedar-1",
+    "question": "By what time must the Cedar sample pickup be complete?",
+    "answerable": true,
+    "expected_answer": "16:20",
+    "answer_keys": [
+      "16:20"
+    ],
+    "evidence": [
+      {
+        "document": "cedar",
+        "page": 1,
+        "start_offset": 38,
+        "end_offset": 80,
+        "quote": "The Cedar sample pickup deadline is 16:20."
+      }
+    ]
+  },
+  {
+    "id": "cedar-2",
+    "question": "What is the Cedar equipment inspection interval?",
+    "answerable": true,
+    "expected_answer": "12 days",
+    "answer_keys": [
+      "12 days"
+    ],
+    "evidence": [
+      {
+        "document": "cedar",
+        "page": 1,
+        "start_offset": 230,
+        "end_offset": 281,
+        "quote": "The Cedar equipment inspection interval is 12 days."
+      }
+    ]
+  },
+  {
+    "id": "cedar-3",
+    "question": "How long are Cedar sample archive records kept?",
+    "answerable": true,
+    "expected_answer": "15 months",
+    "answer_keys": [
+      "15 months"
+    ],
+    "evidence": [
+      {
+        "document": "cedar",
+        "page": 2,
+        "start_offset": 362,
+        "end_offset": 417,
+        "quote": "The Cedar sample archive retention period is 15 months."
+      }
+    ]
+  },
+  {
+    "id": "cedar-4",
+    "question": "What are the Cedar field vehicle booking limit and deposit?",
+    "answerable": true,
+    "expected_answer": "4 days; 75 credits",
+    "answer_keys": [
+      "4 days",
+      "75 credits"
+    ],
+    "evidence": [
+      {
+        "document": "cedar",
+        "page": 1,
+        "start_offset": 489,
+        "end_offset": 537,
+        "quote": "The Cedar field vehicle booking limit is 4 days."
+      },
+      {
+        "document": "cedar",
+        "page": 2,
+        "start_offset": 36,
+        "end_offset": 90,
+        "quote": "The Cedar field vehicle booking deposit is 75 credits."
+      }
+    ]
+  },
+  {
+    "id": "cedar-5",
+    "question": "What is the Cedar station satellite phone number?",
+    "answerable": false,
+    "expected_answer": null,
+    "answer_keys": [],
+    "evidence": []
+  },
+  {
+    "id": "delta-1",
+    "question": "How long is the Delta workshop induction?",
+    "answerable": true,
+    "expected_answer": "90 minutes",
+    "answer_keys": [
+      "90 minutes"
+    ],
+    "evidence": [
+      {
+        "document": "delta",
+        "page": 1,
+        "start_offset": 41,
+        "end_offset": 93,
+        "quote": "The Delta workshop induction duration is 90 minutes."
+      }
+    ]
+  },
+  {
+    "id": "delta-2",
+    "question": "How often must the Delta ventilation filter be replaced?",
+    "answerable": true,
+    "expected_answer": "28 days",
+    "answer_keys": [
+      "28 days"
+    ],
+    "evidence": [
+      {
+        "document": "delta",
+        "page": 1,
+        "start_offset": 245,
+        "end_offset": 306,
+        "quote": "The Delta ventilation filter replacement interval is 28 days."
+      }
+    ]
+  },
+  {
+    "id": "delta-3",
+    "question": "What is the Delta design review submission deadline?",
+    "answerable": true,
+    "expected_answer": "Thursday at noon",
+    "answer_keys": [
+      "Thursday at noon"
+    ],
+    "evidence": [
+      {
+        "document": "delta",
+        "page": 2,
+        "start_offset": 347,
+        "end_offset": 411,
+        "quote": "The Delta design review submission deadline is Thursday at noon."
+      }
+    ]
+  },
+  {
+    "id": "delta-4",
+    "question": "What are the Delta prototyping bench reservation limit and deposit?",
+    "answerable": true,
+    "expected_answer": "6 hours; 45 credits",
+    "answer_keys": [
+      "6 hours",
+      "45 credits"
+    ],
+    "evidence": [
+      {
+        "document": "delta",
+        "page": 1,
+        "start_offset": 473,
+        "end_offset": 530,
+        "quote": "The Delta prototyping bench reservation limit is 6 hours."
+      },
+      {
+        "document": "delta",
+        "page": 2,
+        "start_offset": 37,
+        "end_offset": 99,
+        "quote": "The Delta prototyping bench reservation deposit is 45 credits."
+      }
+    ]
+  },
+  {
+    "id": "delta-5",
+    "question": "What is the Delta workshop ceiling height?",
+    "answerable": false,
+    "expected_answer": null,
+    "answer_keys": [],
+    "evidence": []
+  },
+  {
+    "id": "elm-1",
+    "question": "What is the Elm exhibition label review duration?",
+    "answerable": true,
+    "expected_answer": "7 working days",
+    "answer_keys": [
+      "7 working days"
+    ],
+    "evidence": [
+      {
+        "document": "elm",
+        "page": 1,
+        "start_offset": 35,
+        "end_offset": 88,
+        "quote": "The Elm exhibition label review takes 7 working days."
+      }
+    ]
+  },
+  {
+    "id": "elm-2",
+    "question": "What relative humidity is targeted in Elm galleries?",
+    "answerable": true,
+    "expected_answer": "48 percent",
+    "answer_keys": [
+      "48 percent"
+    ],
+    "evidence": [
+      {
+        "document": "elm",
+        "page": 1,
+        "start_offset": 194,
+        "end_offset": 240,
+        "quote": "The Elm gallery humidity target is 48 percent."
+      }
+    ]
+  },
+  {
+    "id": "elm-3",
+    "question": "What is the Elm reproduction request turnaround?",
+    "answerable": true,
+    "expected_answer": "11 working days",
+    "answer_keys": [
+      "11 working days"
+    ],
+    "evidence": [
+      {
+        "document": "elm",
+        "page": 2,
+        "start_offset": 353,
+        "end_offset": 412,
+        "quote": "The Elm reproduction request turnaround is 11 working days."
+      }
+    ]
+  },
+  {
+    "id": "elm-4",
+    "question": "What are the Elm study room reservation limit and deposit?",
+    "answerable": true,
+    "expected_answer": "2 hours; 20 credits",
+    "answer_keys": [
+      "2 hours",
+      "20 credits"
+    ],
+    "evidence": [
+      {
+        "document": "elm",
+        "page": 1,
+        "start_offset": 416,
+        "end_offset": 464,
+        "quote": "The Elm study room reservation limit is 2 hours."
+      },
+      {
+        "document": "elm",
+        "page": 2,
+        "start_offset": 30,
+        "end_offset": 83,
+        "quote": "The Elm study room reservation deposit is 20 credits."
+      }
+    ]
+  },
+  {
+    "id": "elm-5",
+    "question": "What is the Elm museum roof material?",
+    "answerable": false,
+    "expected_answer": null,
+    "answer_keys": [],
+    "evidence": []
+  },
+  {
+    "id": "frost-1",
+    "question": "What is the Frost seed viability review interval?",
+    "answerable": true,
+    "expected_answer": "36 months",
+    "answer_keys": [
+      "36 months"
+    ],
+    "evidence": [
+      {
+        "document": "frost",
+        "page": 1,
+        "start_offset": 36,
+        "end_offset": 90,
+        "quote": "The Frost seed viability review interval is 36 months."
+      }
+    ]
+  },
+  {
+    "id": "frost-2",
+    "question": "How soon should Frost intake processing finish?",
+    "answerable": true,
+    "expected_answer": "9 working days",
+    "answer_keys": [
+      "9 working days"
+    ],
+    "evidence": [
+      {
+        "document": "frost",
+        "page": 1,
+        "start_offset": 185,
+        "end_offset": 238,
+        "quote": "The Frost intake processing target is 9 working days."
+      }
+    ]
+  },
+  {
+    "id": "frost-3",
+    "question": "What is the Frost data export request turnaround?",
+    "answerable": true,
+    "expected_answer": "6 working days",
+    "answer_keys": [
+      "6 working days"
+    ],
+    "evidence": [
+      {
+        "document": "frost",
+        "page": 2,
+        "start_offset": 300,
+        "end_offset": 359,
+        "quote": "The Frost data export request turnaround is 6 working days."
+      }
+    ]
+  },
+  {
+    "id": "frost-4",
+    "question": "What are the Frost propagation chamber reservation limit and deposit?",
+    "answerable": true,
+    "expected_answer": "10 days; 60 credits",
+    "answer_keys": [
+      "10 days",
+      "60 credits"
+    ],
+    "evidence": [
+      {
+        "document": "frost",
+        "page": 1,
+        "start_offset": 362,
+        "end_offset": 421,
+        "quote": "The Frost propagation chamber reservation limit is 10 days."
+      },
+      {
+        "document": "frost",
+        "page": 2,
+        "start_offset": 29,
+        "end_offset": 93,
+        "quote": "The Frost propagation chamber reservation deposit is 60 credits."
+      }
+    ]
+  },
+  {
+    "id": "frost-5",
+    "question": "What seed freezer brand does Frost use?",
+    "answerable": false,
+    "expected_answer": null,
+    "answer_keys": [],
+    "evidence": []
+  }
+]

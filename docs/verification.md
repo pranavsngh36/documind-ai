@@ -72,3 +72,9 @@ Local test suite and Docker end-to-end smoke cover document scope, retrieval, va
 - The [synthetic comparison artifact](https://github.com/pranavsngh36/documind-ai/actions/runs/50390464313/artifacts/17268112300) recorded 2 fixed chunks, 2 sentence chunks and 3 embedding-boundary chunks for the two-page original fixture. In all 12 combinations the correct evidence ranked first for the single test question. These are smoke results; no demonstrated improvement or general accuracy claim.
 - Phase 4 persistence and Chromium regressions passed, including restored hybrid/lexical controls. Downloaded and visually inspected [desktop and mobile screenshots](https://github.com/pranavsngh36/documind-ai/actions/runs/50390464313/artifacts/17267712349). Mobile source panel overlays the transcript intentionally; no cross-browser or full accessibility claim.
 - Default hash model is lexical, not inherently semantic; reranking is lexical rather than neural and English full-text search is not BM25. External embedding provider not exercised live. GitHub Actions Node 20 runtime and Starlette warnings remain non-blocking. Phase 6 remains pending owner approval.
+
+## Phase 6 — reproducible evaluation
+
+- Verified Phase 5 main at c1cbd6934cb9e1a06f9b05c57e049a1ce036f596 before starting.
+- Local: 81 backend regression tests passed (797/939 statements, 85% rounded); 11 new evaluation tests passed. Ruff lint/format passed for both. Starlette TestClient deprecation warning remains. No application runtime or frontend changes. Docker unavailable locally; remote CI is the end-to-end benchmark gate.
+- Frozen synthetic corpus, 30 dev and 20 held-out questions, document-disjoint splits. No paid calls or claimed results before actual benchmark execution.

@@ -19,6 +19,11 @@ jobs:
       - run: ruff check .
       - run: ruff format --check .
       - run: pytest -q --cov=app --cov-report=term-missing
+      - run: |
+          ruff check evaluation
+          ruff format --check evaluation
+          python -m pytest -q evaluation/tests
+        working-directory: .
   frontend:
     runs-on: ubuntu-latest
     defaults:
@@ -75,3 +80,30 @@ jobs:
         run: docker compose logs
       - if: always()
         run: docker compose down
+  evaluation:
+    runs-on: ubuntu-24.04
+    env:
+      EMBEDDING_PROVIDER: hash
+      ANSWER_PROVIDER: extractive
+      OPENAI_API_KEY: ""
+      CHUNK_SIZE: "96"
+      CHUNK_OVERLAP: "16"
+      SEMANTIC_THRESHOLD: "0.35"
+      RETRIEVAL_MIN_SIMILARITY: "0.15"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: docker compose -p documind-evaluation up --build --wait --wait-timeout 180 db redis migrate worker backend
+      - run: python -m evaluation.benchmark --confirm-disposable --output phase6-artifacts
+      - run: python -m evaluation.verify_report phase6-artifacts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phase6-benchmark
+          path: phase6-artifacts/
+          if-no-files-found: error
+      - if: failure()
+        run: docker compose -p documind-evaluation logs
+      - if: always()
+        run: docker compose -p documind-evaluation down -v

@@ -1,0 +1,78 @@
+{
+  "version": "documind-synthetic-v1",
+  "provenance": "Original fictional documents and AI-authored annotations; no external materials or human review claimed.",
+  "documents": [
+    {
+      "id": "aurora",
+      "split": "dev",
+      "file": "corpus/aurora.txt",
+      "sha256": "74e1e93850bd836b39aa5d01698602fa62ae28e6da41c0f0b5274b96c267696b",
+      "pages": 2
+    },
+    {
+      "id": "birch",
+      "split": "dev",
+      "file": "corpus/birch.txt",
+      "sha256": "a6a847f2aa25f33f254658bd9ec2cd1fab87e5a5c680f6d40f0c4d0d201afd1f",
+      "pages": 2
+    },
+    {
+      "id": "cedar",
+      "split": "dev",
+      "file": "corpus/cedar.txt",
+      "sha256": "63ee0f1704f98ff4ddf30a1369678c07ccb339624d93e7448513bef8004d9458",
+      "pages": 2
+    },
+    {
+      "id": "delta",
+      "split": "dev",
+      "file": "corpus/delta.txt",
+      "sha256": "ceabb27ac66d98f91be0495d6f2605ad1675f0e4fdb6044f1a37a2979a8b5bf1",
+      "pages": 2
+    },
+    {
+      "id": "elm",
+      "split": "dev",
+      "file": "corpus/elm.txt",
+      "sha256": "c7c3fa6b385b85154ebe9116c6a69efc9c2795a2c1e76e6f7a2fa81795dac6e5",
+      "pages": 2
+    },
+    {
+      "id": "frost",
+      "split": "dev",
+      "file": "corpus/frost.txt",
+      "sha256": "3d64cc5d01f20bbc93b3f1906c38a3c4878c14bb956488147587e1bf9b57e196",
+      "pages": 2
+    },
+    {
+      "id": "gale",
+      "split": "test",
+      "file": "corpus/gale.txt",
+      "sha256": "bb0aeb52d381ca0ebfb6907d85396ea678637b5ab5fb5b8741b05dcf386d4072",
+      "pages": 2
+    },
+    {
+      "id": "harbor",
+      "split": "test",
+      "file": "corpus/harbor.txt",
+      "sha256": "3ef90a0c23217e6d4dc6d5ee03f9e0e322b5eb62dbc023cb9353f443a331ee68",
+      "pages": 2
+    },
+    {
+      "id": "iris",
+      "split": "test",
+      "file": "corpus/iris.txt",
+      "sha256": "c16df639a8261892289dea8907200181db613268758c94ab4199dc0d3e1556e3",
+      "pages": 2
+    },
+    {
+      "id": "juniper",
+      "split": "test",
+      "file": "corpus/juniper.txt",
+      "sha256": "7f80221240b47c5f8175c06168d58880fffbc3c1885eaa23d215685542206ae2",
+      "pages": 2
+    }
+  ],
+  "dev_sha256": "0514dfa4ef6c2ae606fe8b96ecd91c58138c2aa702a9ad252319c0051ab4d0eb",
+  "test_sha256": "20e2998d103320c88f4234276d411d4c42a27acda2944f967031aa762ac0f8d5"
+}

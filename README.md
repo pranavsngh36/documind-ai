@@ -2,7 +2,7 @@
 
 Document intelligence and evidence-backed Q&A with a reproducible retrieval-augmented generation (RAG) evaluation harness.
 
-**v0.5.0 — Phase 5: advanced retrieval.** Upload PDFs/TXT, research selected documents, save conversations, and inspect exact page-level citations. No benchmark quality claims yet.
+**Phase 6 — reproducible RAG evaluation.** Upload PDFs/TXT, research selected documents, save conversations, and inspect exact page-level citations. Evaluate the baseline and advanced retrieval configurations on a frozen synthetic corpus.
 
 ## Quick start
 
@@ -52,7 +52,7 @@ Native API readiness requires reachable PostgreSQL with pgvector installed and R
 - `frontend/`: Next.js App Router with strict TypeScript.
 - `backend/`: FastAPI, typed settings, dependency checks, tests.
 - `infrastructure/`: initial pgvector bootstrap.
-- `evaluation/`: evaluation design (future experiments).
+- `evaluation/`: frozen annotated dataset, runner, metrics and protocol.
 - `docs/`: technical specification, architectural decisions, issue roadmap, verification.
 - `.github/`: CI and issue/PR templates.
 - `AGENTS.md`, `PLANS.md`: scoped development instructions.
@@ -79,7 +79,7 @@ curl http://localhost:8000/api/v1/documents
 - Default `EMBEDDING_PROVIDER=hash` uses normalized deterministic lexical hash vectors, **not semantic embeddings**. No paid calls. Optional `EMBEDDING_PROVIDER=openai` with your own `OPENAI_API_KEY` enables `text-embedding-3-small`, 1536-dimension, billed calls that send text chunks to OpenAI. It has mocked tests, not live API verification; delete/re-upload documents when changing provider. Never mix embedding models in a retrieval run.
 - Settings are snapshotted per uploaded document; identical content returns the existing record. To reindex with new configuration, delete and upload again.
 
-The application is a loopback-only, single-workspace development release. Authentication/tenant isolation and a production-grade PDF sandbox, quotas and limits are required before exposing it publicly. Upload text is untrusted; never upload confidential material with external embeddings. OCR, tables/figures and formal evaluation are future work. See [ADR-005](docs/decisions/005-ingestion.md) and [verification](docs/verification.md).
+The application is a loopback-only, single-workspace development release. Authentication/tenant isolation and a production-grade PDF sandbox, quotas and limits are required before exposing it publicly. Upload text is untrusted; never upload confidential material with external embeddings. OCR, tables/figures and broader real-world evaluation are future work. See [ADR-005](docs/decisions/005-ingestion.md) and [verification](docs/verification.md).
 
 
 ## Phase 3 grounded Q&A
@@ -144,6 +144,10 @@ curl -X POST http://localhost:8000/api/v1/retrieval/search \
 - Keyword mode uses PostgreSQL English full-text search (`plainto_tsquery`, stemming, stopwords, AND terms, `ts_rank_cd`), not BM25; no query embedding call. Hybrid independently validates candidates from both channels and combines ranks with RRF: sum of 1/(k + rank), one contribution per unique document/chunk per channel. Keyword-only matches need not pass vector similarity; scope and source-span validation are mandatory for all candidates.
 - Lexical reranking scores 80% query-term coverage and 20% ordered-bigram coverage, with stable ties; not a neural cross-encoder. It reranks the candidate pool before selecting top-k. Evidence fields expose cosine similarity, keyword, RRF and reranker scores separately; absent channel scores are null. They are not calibrated probabilities. A hybrid embedding failure is a 503, never silently a different experiment.
 - Answers/history record retrieval configuration. Final answer validation and abstention remain in force; no claim of improved accuracy.
-- `python scripts/phase5_smoke.py` (with Compose running) compares 12 combinations on one original synthetic development fixture, checking exact evidence rank, scope, persistence, and page spans. Not a held-out evaluation or general benchmark. Phase 6 adds a frozen dataset and reproducible evaluation metrics.
+- `python scripts/phase5_smoke.py` (with Compose running) compares 12 combinations on one original synthetic development fixture, checking exact evidence rank, scope, persistence, and page spans. Not a held-out evaluation or general benchmark. See the full [Phase 6 evaluation protocol](evaluation/README.md).
 
 See [ADR-008](docs/decisions/008-advanced-retrieval.md).
+
+## Phase 6 evaluation
+
+Reproduce the 50-question benchmark using the [evaluation instructions](evaluation/README.md). The tuning set contains 30 questions and the held-out set 20, with distinct documents. No external models or paid requests are required.
