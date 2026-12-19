@@ -144,3 +144,20 @@ jobs:
         run: docker compose -p documind-security logs
       - if: always()
         run: docker compose -p documind-security down -v
+  portfolio-demo:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m scripts.build_demo --output demo-dist
+      - run: |
+          pip install playwright==1.55.0
+          python -m playwright install --with-deps chromium
+      - run: python scripts/phase8_smoke.py demo-dist phase8-artifacts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phase8-demo-screenshots
+          path: phase8-artifacts/
+          if-no-files-found: error

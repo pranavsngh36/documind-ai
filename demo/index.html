@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore DocuMind AI's verified evidence-grounded RAG benchmark with interactive citations and retrieval comparisons. Built by Pranav Singh.">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>DocuMind AI — Evidence-first RAG benchmark</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#explorer">Skip to explorer</a>
+  <header class="header">
+    <a class="brand" href="#top" aria-label="DocuMind AI home"><span class="logo">D<span>.</span></span><span>DocuMind<span class="brand-ai"> AI</span><small>BENCHMARK EXPLORER</small></span></a>
+    <nav aria-label="Main navigation"><a href="#explorer">Explore</a><a href="#benchmark">Results</a><a class="github" href="https://github.com/pranavsngh36/documind-ai">Source code ↗</a></nav>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot"></span> Verified benchmark replay · v1.0</p>
+        <h1>Answers you can<br><em>trace to the source.</em></h1>
+        <p>Explore real recorded outputs from a document-question answering system. Compare retrieval strategies, inspect evidence, and follow each citation back to the original page.</p>
+        <a class="primary" href="#explorer">Explore recorded answers <span aria-hidden="true">↓</span></a>
+      </div>
+      <aside class="hero-card" aria-label="Benchmark summary">
+        <p class="kicker">HELD-OUT EVALUATION</p>
+        <div class="scoreline"><strong id="hero-mrr">—</strong><span>MRR@5<br>Hybrid + reranker</span></div>
+        <div class="hero-rule"></div>
+        <div class="hero-stats"><div><strong id="question-count">—</strong><span>Held-out questions</span></div><div><strong id="config-count">—</strong><span>Compared on dev</span></div><div><strong id="pair-count">—</strong><span>Recorded pairs</span></div></div>
+        <p class="small">Frozen synthetic dataset · lexical hash embeddings · extractive answers</p>
+      </aside>
+    </section>
+    <section id="explorer" class="section">
+      <div class="section-heading"><div><p class="kicker">INTERACTIVE DEMO</p><h2>Inspect an answer</h2></div><p class="section-description">Choose a held-out question and retrieval strategy to reveal the exact recorded response.</p></div>
+      <p class="disclosure" role="note"><strong>Read-only benchmark replay.</strong> No live AI calls, document uploads, accounts, analytics, or private data. Recorded metrics are not page-load timings.</p>
+      <p id="load-status" role="status">Loading verified benchmark records…</p>
+      <div id="interactive" hidden>
+        <div class="controls"><div class="field"><label for="question">Question</label><select id="question"></select></div><fieldset class="strategy"><legend>Retrieval configuration</legend><div class="switch"><label><input type="radio" name="config" value="0" checked><span>Vector baseline</span></label><label><input type="radio" name="config" value="1"><span>Hybrid + reranker</span></label></div></fieldset></div>
+        <div class="workspace">
+          <article class="panel answer-panel" aria-labelledby="answer-heading">
+            <div class="panel-heading"><h3 id="answer-heading">Recorded answer</h3><span id="answer-status" class="status">—</span></div>
+            <p id="question-text" class="question-text"></p>
+            <div id="answer" class="answer" aria-live="polite"></div>
+            <p id="abstention" class="abstention" hidden></p>
+            <div id="citations" class="citations" aria-label="Answer citations"></div>
+            <div class="expected"><span class="kicker">ANNOTATED EXPECTED ANSWER</span><p id="expected"></p><p id="match"></p></div>
+            <div class="time"><span>Recorded retrieval <b id="retrieval-time">—</b></span><span>Recorded chat <b id="chat-time">—</b></span></div>
+          </article>
+          <article class="panel source-panel" aria-labelledby="source-heading">
+            <div class="panel-heading"><h3 id="source-heading">Source viewer</h3><span id="page-number" class="status">Select evidence</span></div>
+            <div id="source-name" class="source-name">No source selected</div>
+            <p id="source-preview" class="source-preview">Choose a citation or retrieved passage to inspect the exact source text.</p>
+            <p id="offsets" class="small offsets"></p>
+          </article>
+          <article class="panel retrieval-panel" aria-labelledby="retrieval-heading">
+            <div class="panel-heading"><h3 id="retrieval-heading">Retrieved evidence</h3><span id="retrieved-count" class="status">—</span></div>
+            <div id="evidence" class="evidence"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section id="benchmark" class="section benchmark">
+      <div class="section-heading"><div><p class="kicker">MEASURED RESULTS</p><h2>Ranking improved. Recall held steady.</h2></div><a class="text-link" href="https://github.com/pranavsngh36/documind-ai/blob/main/evaluation/reports/2026-12-19/report.md">Read full report ↗</a></div>
+      <div class="metric-grid" id="metrics"></div>
+      <div class="table-wrap"><table><caption>Held-out benchmark comparison — 20 questions (16 answerable, 4 unanswerable)</caption><thead><tr><th scope="col">Metric</th><th scope="col">Vector baseline</th><th scope="col">Hybrid + reranker</th></tr></thead><tbody id="metric-rows"></tbody></table></div>
+      <p class="small">Original 50-question synthetic corpus, split by document. 30 dev questions × 12 configurations and 20 test questions × 2 configurations: 400 measured pairs. The challenger was selected on dev only. No statistical significance or general document-accuracy claims.</p>
+    </section>
+    <section class="section architecture"><div><p class="kicker">FULL-STACK PROJECT</p><h2>From a PDF to grounded evidence.</h2><p>Full local application: document ingestion, pgvector and keyword retrieval, RRF fusion, lexical reranking, grounded responses, citation viewer and protected workspaces.</p></div><ol><li><strong>Ingest</strong><span>FastAPI · durable Redis-woken worker</span></li><li><strong>Retrieve</strong><span>PostgreSQL · pgvector · FTS + RRF</span></li><li><strong>Ground</strong><span>Extractive generation · verified source spans</span></li><li><strong>Evaluate</strong><span>Document-disjoint held-out benchmark</span></li></ol><a class="primary" href="https://github.com/pranavsngh36/documind-ai#quick-start">Run the full application locally ↗</a></section>
+  </main>
+  <footer><div><strong>DocuMind AI</strong><p>Built by Pranav Singh · Portfolio engineering project</p></div><div><a href="https://github.com/pranavsngh36/documind-ai">GitHub</a><a href="https://github.com/pranavsngh36/documind-ai/blob/main/docs/security.md">Security notes</a><a id="provenance" href="https://github.com/pranavsngh36/documind-ai/tree/main/evaluation/reports/2026-12-19">Benchmark provenance</a></div></footer>
+</body>
+</html>

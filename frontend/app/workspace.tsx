@@ -150,7 +150,7 @@ export default function Workspace({ready, authenticated}: {ready: boolean; authe
     <header className="topbar">
       <button className="mobile-toggle secondary" onClick={() => setMobileNav(!mobileNav)} aria-expanded={mobileNav} aria-controls="library">Library</button>
       <div className="brand"><span className="brand-mark" aria-hidden="true">D<span>·</span></span><div><strong>DocuMind</strong><small>RESEARCH WORKSPACE</small></div></div>
-      <div className="top-meta"><span className={"connection " + (ready ? "online" : "")}><i/>{ready ? "Backend ready" : "Backend unavailable"}</span><span className="version">v0.9</span>{authenticated && <button className="secondary small" onClick={async () => { const res = await fetch("/api/session", {method:"DELETE"}); if (res.ok) window.location.replace("/"); else setError("Sign-out failed"); }}>Sign out</button>}</div>
+      <div className="top-meta"><span className={"connection " + (ready ? "online" : "")}><i/>{ready ? "Backend ready" : "Backend unavailable"}</span><span className="version">v1.0</span>{authenticated && <button className="secondary small" onClick={async () => { const res = await fetch("/api/session", {method:"DELETE"}); if (res.ok) window.location.replace("/"); else setError("Sign-out failed"); }}>Sign out</button>}</div>
     </header>
     <div className="workspace-grid">
       <aside id="library" className={"library " + (mobileNav ? "mobile-open" : "")} aria-label="Document library and history">

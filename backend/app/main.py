@@ -10,7 +10,7 @@ from app.core.config import Settings
 from app.core.security import security_guard
 from app.core.upload_guard import UploadGuard
 
-app = FastAPI(title="DocuMind AI", version="0.9.0")
+app = FastAPI(title="DocuMind AI", version="1.0.0")
 app.add_middleware(UploadGuard)
 app.middleware("http")(security_guard)
 app.include_router(router)
